@@ -1,0 +1,22 @@
+{
+  "name": "brand-portal-studio",
+  "version": "1.0.0",
+  "description": "Turns a brand guideline (PDF, Figma, loose files, a strategy document or only a logo) into a brand portal: rules to read, tools to use, files to take, in the brand’s own look.",
+  "author": {
+    "name": "Imdad",
+    "url": "https://github.com/imdadishere"
+  },
+  "homepage": "https://github.com/imdadishere/brand-portal-studio",
+  "repository": "https://github.com/imdadishere/brand-portal-studio",
+  "license": "MIT",
+  "keywords": [
+    "brand-guidelines",
+    "brand-portal",
+    "design-system",
+    "design-tokens",
+    "style-guide",
+    "press-kit",
+    "figma",
+    "skill"
+  ]
+}

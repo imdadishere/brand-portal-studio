@@ -1,0 +1,19 @@
+/* Ostrand: colors and type as CSS. Version 2.1, 2026-12-29 */
+:root {
+  --green: #0E4A3A; /* Signs, uniforms, the hull */
+  --white: #FFFFFF; /* Backgrounds, text on green */
+  --foam: #E6F1EB; /* Quiet backgrounds */
+  --yellow: #FFC629; /* The one thing to see first */
+  --night: #0A2620; /* Text, dark backgrounds */
+  --buoy: #D93A24; /* Line 1 to Norhavn */
+  --harbour: #1B63A8; /* Line 2 to Lille Eik */
+  --moss: #3F7A2A; /* Line 3 to Sandvar */
+  --heather: #8A3B7A; /* Line 4 to Tolm */
+  --slate: #4A5A63; /* Line 5 to Ytre Holm */
+}
+
+.t-sign { font: 700 120px/1 "Archivo", Arial, sans-serif; letter-spacing: -0.02em; font-stretch: 125%; } /* Destinations and posters. */
+.t-headline { font: 700 64px/1.05 "Archivo", Arial, sans-serif; letter-spacing: -0.02em; font-stretch: 125%; } /* One per page. */
+.t-title { font: 600 28px/1.2 "Archivo", Arial, sans-serif; letter-spacing: -0.01em; } /* Names a section. */
+.t-text { font: 400 17px/1.5 "Archivo", Arial, sans-serif; letter-spacing: 0em; } /* Everything longer than a line. */
+.t-timetable { font: 500 20px/1.4 "Archivo", Arial, sans-serif; letter-spacing: 0em; } /* Times. Always with equal-width numbers. */

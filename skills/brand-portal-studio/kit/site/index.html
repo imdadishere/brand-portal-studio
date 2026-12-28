@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-frame="side">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your brand, brand portal</title>
+<meta name="description" content="The logo, the colors and the type of Your brand, with the files and the rules that go with them.">
+<meta name="robots" content="noindex">   <!-- take this line out when search engines may find the portal -->
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="text/markdown" href="downloads/DESIGN.md" title="The brand for AI assistants">
+<link rel="stylesheet" href="css/brand.css">
+<link rel="stylesheet" href="css/portal.css">
+<link rel="stylesheet" href="css/custom.css">
+<script src="js/brand.js" defer></script>
+<script src="js/portal.js" defer></script>
+<!-- Only the tools this portal uses. All of them are in js/tools. Delete the files of the others. -->
+<script src="js/tools/logo.js" defer></script>
+<script src="js/tools/palette.js" defer></script>
+<script src="js/tools/contrast.js" defer></script>
+<script src="js/tools/type.js" defer></script>
+</head>
+<body>
+<script src="js/icons.js"></script>
+<a class="btn skip" href="#start">Skip the menu</a>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#start" aria-label="Your brand, back to the start">
+    <svg viewBox="0 0 168 48" aria-hidden="true"><path fill="currentColor" d="M24 0a24 24 0 1 0 0 48 24 24 0 0 0 0-48zm0 12a12 12 0 1 1 0 24 12 12 0 0 1 0-24zM64 12h104v8H64zM64 28h72v8H64z"/></svg>
+    <svg class="is-small" viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M24 0a24 24 0 1 0 0 48 24 24 0 0 0 0-48zm0 12a12 12 0 1 1 0 24 12 12 0 0 1 0-24z"/></svg>
+  </a>
+  <button type="button" class="nav__item nav__find" data-find><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><span>Find</span><kbd aria-hidden="true">/</kbd></button>
+  <nav class="nav__list" aria-label="Chapters"><ul>
+    <li><a class="nav__item" href="#start"><svg class="ic" aria-hidden="true"><use href="#i-start"/></svg><span>Start</span></a></li>
+    <li><a class="nav__item" href="#logo"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg><span>Logo</span></a></li>
+    <li><a class="nav__item" href="#color"><svg class="ic" aria-hidden="true"><use href="#i-color"/></svg><span>Color</span></a></li>
+    <li><a class="nav__item" href="#type"><svg class="ic" aria-hidden="true"><use href="#i-type"/></svg><span>Type</span></a></li>
+    <li><a class="nav__item" href="#downloads"><svg class="ic" aria-hidden="true"><use href="#i-downloads"/></svg><span>Downloads</span></a></li>
+  </ul></nav>
+  <div class="nav__foot"><button type="button" class="nav__item" data-fold><svg class="ic" aria-hidden="true"><use href="#i-fold"/></svg><span>Collapse</span></button></div>
+</header>
+
+<main class="page">
+  <section class="opening" id="start" data-name="Start">
+    <h1>One line about the brand</h1>
+    <p class="opening__intro">Who this is for and what they can do here. Two sentences are enough.</p>
+    <div class="actions"><a class="btn" href="#logo-picker">Get the logo</a><a class="btn btn--quiet" href="#downloads">All files</a></div>
+  </section>
+
+  <section class="overview" aria-label="Overview"><div class="bento">
+    <a class="tile tile--logo tile--wide" href="#logo"><svg viewBox="0 0 168 48" aria-hidden="true"><path fill="currentColor" d="M24 0a24 24 0 1 0 0 48 24 24 0 0 0 0-48zm0 12a12 12 0 1 1 0 24 12 12 0 0 1 0-24zM64 12h104v8H64zM64 28h72v8H64z"/></svg><b>Logo</b></a>
+    <a class="tile tile--color tile--wide" href="#color"><i style="background:var(--ink)"></i><i style="background:var(--stone)"></i><i style="background:var(--white)"></i><b>Color</b></a>
+    <a class="tile tile--type" href="#type"><span aria-hidden="true">Aa</span><b>Type</b></a>
+    <a class="tile tile--files" href="#downloads"><svg class="ic" aria-hidden="true"><use href="#i-downloads"/></svg><b>Downloads</b></a>
+  </div></section>
+
+  <section class="chapter" id="logo" data-name="Logo">
+    <header class="chapter__head"><h2>Logo</h2><p>What it is, in one or two sentences. The answer first, the reason after it.</p></header>
+    <div data-tool="logo" id="logo-picker" data-name="Get the logo" data-find="download svg png"></div>
+    <div class="block" id="logo-avoid">
+      <div class="block__text"><h3>What to avoid</h3><p>Only mistakes that really happen.</p></div>
+      <div class="block__body"><ul class="pairs">
+        <li><figure><svg viewBox="0 0 168 48" width="50%" height="30%" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M24 0a24 24 0 1 0 0 48 24 24 0 0 0 0-48zm0 12a12 12 0 1 1 0 24 12 12 0 0 1 0-24zM64 12h104v8H64zM64 28h72v8H64z"/></svg></figure><p>Stretching it</p></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="color" data-name="Color">
+    <header class="chapter__head"><h2>Color</h2><p>Which color leads, and which ones only help.</p></header>
+    <div class="wide" data-tool="palette" id="palette" data-name="Palette"></div>
+    <div class="block" id="text-on-color">
+      <div class="block__text"><h3>Text on color</h3><p>Pick a background and see which of our colors people can read on it.</p></div>
+      <div class="block__body" data-tool="contrast" data-start="white"></div>
+    </div>
+  </section>
+
+  <section class="chapter" id="type" data-name="Type">
+    <header class="chapter__head"><h2>Type</h2><p>Which typeface says what.</p></header>
+    <div data-tool="type" id="type-tester" data-name="Try it" data-say="Write a line of your own"></div>
+  </section>
+
+  <section class="chapter" id="downloads" data-name="Downloads">
+    <header class="chapter__head"><h2>Downloads</h2><p>Everything in one place, ready to use.</p></header>
+    <div class="files">
+      <article class="file"><figure><img src="downloads/logos/your-brand-ink.svg" width="168" height="48" alt=""></figure><div><div><h3>Everything</h3><p>Logos, colors, tokens and the AI file in one ZIP.</p></div><div class="actions"><a class="btn btn--small" download href="downloads/your-brand-brand-kit.zip">ZIP</a></div></div></article>
+      <article class="file"><div><div><h3>Colors</h3><p>For Adobe apps, for code, and for design tools that read tokens.</p></div><div class="actions"><a class="btn btn--small btn--quiet" download href="downloads/colors.ase">ASE</a><a class="btn btn--small btn--quiet" download href="downloads/brand.css">CSS</a><a class="btn btn--small btn--quiet" download href="downloads/tokens.tokens.json">Tokens</a></div></div></article>
+      <article class="file"><div><div><h3>For your AI assistant</h3><p>The brand in one text file. Give it to an assistant before it writes or designs for us.</p></div><div class="actions"><a class="btn btn--small btn--quiet" download href="downloads/DESIGN.md">DESIGN.md</a></div></div></article>
+    </div>
+  </section>
+
+  <footer class="foot"><p>Questions? Ask the brand team.</p><p>Version 1.0, last changed on 1 January 2026</p></footer>
+</main>
+</body>
+</html>

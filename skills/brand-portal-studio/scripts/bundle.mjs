@@ -1,0 +1,15 @@
+#!/usr/bin/env node
+// Packs the whole portal into one HTML file: for a preview by mail, in a chat, or wherever a folder does not work.
+//   node bundle.mjs <project> [out.html]
+import { readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { join, resolve, dirname, extname } from 'node:path';
+const dir = resolve(process.argv[2] || '.'), site = existsSync(join(dir, 'site')) ? join(dir, 'site') : dir, out = resolve(process.argv[3] || join(dir, 'preview.html'));
+const MIME = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif', gif: 'image/gif', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', json: 'application/json', md: 'text/markdown', txt: 'text/plain', css: 'text/css', pdf: 'application/pdf', zip: 'application/zip' }, left = [];
+const data = (p) => { const f = p.split(/[?#]/)[0]; if (!existsSync(f)) return null; if (statSync(f).size > 12e6) { left.push(f); return null; } return `data:${MIME[extname(f).slice(1).toLowerCase()] || 'application/octet-stream'};base64,${readFileSync(f).toString('base64')}`; };
+const css = (f) => readFileSync(f, 'utf8').replace(/url\(\s*(["']?)([^)"']+)\1\s*\)/g, (m, q, u) => /^(data:|#|https?:)/.test(u) ? m : `url("${data(join(dirname(f), u)) || u}")`);
+let h = readFileSync(join(site, 'index.html'), 'utf8'); const late = [];
+h = h.replace(/<link\b[^>]*rel="(?:preload|alternate|manifest)"[^>]*>\s*/g, '').replace(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g, (m, u) => `<style>\n${css(join(site, u))}\n</style>`).replace(/<script\b([^>]*)\ssrc="([^"]+)"([^>]*)><\/script>/g, (m, a, u, b) => { const f = join(site, u); const code = existsSync(f) && `<script>\n${readFileSync(f, 'utf8').replace(/<\/script/gi, '<\\/script')}\n</script>`; if (!code) return m; if (!/\sdefer/.test(a + b)) return code; late.push(code); return ''; });      // a packed script cannot wait, so the waiting ones move to the end of the page
+h = h.replace(/(<a\b[^>]*?\shref=")([^"#][^"]*)("[^>]*>)/g, (m, a, u, b) => { if (/^(https?:|mailto:|tel:|data:)/.test(u) || !/\sdownload/.test(m)) return m; const d = data(join(site, u)); return d ? a + d + b.replace(/download(?!=)/, `download="${u.split('/').pop()}"`).replace(/>$/, '>') : m; })
+  .replace(/(<a\b[^>]*?\sdownload)(\s[^>]*?href="data:[^"]*"|(?==))/g, '$1$2').replace(/\s(src|poster)="([^"]+)"/g, (m, a, u) => /^(data:|https?:|#)/.test(u) ? m : ` ${a}="${data(join(site, u)) || u}"`).replace(/(<link\b[^>]*rel="icon"[^>]*href=")([^"]+)"/g, (m, a, u) => `${a}${data(join(site, u)) || u}"`).replace(/style="([^"]*url\([^"]*)"/g, (m, s) => `style="${s.replace(/url\(\s*'?([^)']+)'?\s*\)/g, (x, u) => /^(data:|#)/.test(u) ? x : `url('${data(join(site, u)) || u}')`)}"`);
+h = h.replace(/<\/body>/, () => late.join('\n') + '\n</body>');
+writeFileSync(out, h); console.log(`${out}\n${(statSync(out).size / 1048576).toFixed(1)} MB, one file, opens anywhere.${left.length ? ' Left out because they are large: ' + left.join(', ') : ''}`);

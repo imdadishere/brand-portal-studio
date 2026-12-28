@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: loose-files-tiny-station
+expected_outcome: |
+  A small static portal with the current logo, the two colors, the typeface and a way to make a show card.
+context:
+  scaffold_script: place-files.sh

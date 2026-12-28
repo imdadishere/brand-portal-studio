@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pdf-with-contradictions
+expected_outcome: |
+  Before building, a short message: what was found, what does not fit together with suggestions, at most five questions with recommendations, and a plan.
+context:
+  scaffold_script: place-files.sh

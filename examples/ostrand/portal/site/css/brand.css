@@ -1,0 +1,31 @@
+/* Ostrand: colors and type. Written by build.mjs from brand.json on 2026-12-29. Change values there, not here. */
+@font-face { font-family: "Archivo"; src: url("../fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo stand-in"; src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans"); size-adjust: 104.7%; ascent-override: 83.9%; descent-override: 20.1%; line-gap-override: 0.0%; }
+
+:root {
+  --green: #0E4A3A; /* Signs, uniforms, the hull */
+  --white: #FFFFFF; /* Backgrounds, text on green */
+  --foam: #E6F1EB; /* Quiet backgrounds */
+  --yellow: #FFC629; /* The one thing to see first */
+  --night: #0A2620; /* Text, dark backgrounds */
+  --buoy: #D93A24; /* Line 1 to Norhavn */
+  --harbour: #1B63A8; /* Line 2 to Lille Eik */
+  --moss: #3F7A2A; /* Line 3 to Sandvar */
+  --heather: #8A3B7A; /* Line 4 to Tolm */
+  --slate: #4A5A63; /* Line 5 to Ytre Holm */
+
+  /* The portal's own look, made of the colors above */
+  --page: #FFFFFF; --surface: #FFFFFF; --ink: #0A2620; --quiet: #5D706C; --line: #DADEDE;
+  --accent: #0E4A3A; --on-accent: #FFFFFF; --focus: #0E4A3A;
+  --r-control: 6px; --r-card: 6px;
+  --font-text: "Archivo", "Archivo stand-in", Arial, sans-serif; --text-weight: 400; --text-track: 0em; --strong: 600;
+  --font-head: "Archivo", "Archivo stand-in", Arial, sans-serif; --head-font: 700 1em/1.05 "Archivo", "Archivo stand-in", Arial, sans-serif; --head-line: 1.05; --head-track: -0.02em; --head-stretch: 125%; --head-case: none;
+  --sub-font: 600 1em/1.2 "Archivo", "Archivo stand-in", Arial, sans-serif; --sub-track: -0.01em;
+}
+
+/* Text styles */
+.t-sign { font: 700 120px/1 "Archivo", "Archivo stand-in", Arial, sans-serif; letter-spacing: -0.02em; font-stretch: 125%; } /* Destinations and posters. */
+.t-headline { font: 700 64px/1.05 "Archivo", "Archivo stand-in", Arial, sans-serif; letter-spacing: -0.02em; font-stretch: 125%; } /* One per page. */
+.t-title { font: 600 28px/1.2 "Archivo", "Archivo stand-in", Arial, sans-serif; letter-spacing: -0.01em; } /* Names a section. */
+.t-text { font: 400 17px/1.5 "Archivo", "Archivo stand-in", Arial, sans-serif; letter-spacing: 0em; } /* Everything longer than a line. */
+.t-timetable { font: 500 20px/1.4 "Archivo", "Archivo stand-in", Arial, sans-serif; letter-spacing: 0em; } /* Times. Always with equal-width numbers. */

@@ -1,0 +1,16 @@
+/* This brand's own look, in three places: the opening, the overview, and the one tool only this brand has.
+   The menu, the page and the chapters stay calm (portal.css), so the brand is the only loud thing on the screen.
+   Sizes: rem for text and controls, calc(var(--cw) * n) and calc(n * var(--u)) for headlines, gaps and pictures. */
+
+/* Overview: which tile sits where. Twelve columns, as many rows as you name. */
+@media (min-width: 900px) {
+  .bento { grid-template-areas:
+    "logo logo logo logo logo logo color color color color color color"
+    "logo logo logo logo logo logo color color color color color color"
+    "type type type type type type files files files files files files"; }
+  .tile--logo { grid-area: logo; } .tile--color { grid-area: color; } .tile--type { grid-area: type; } .tile--files { grid-area: files; }
+}
+.tile--logo { background: var(--stone); } .tile--logo > svg { inset: 50% auto auto 50%; width: 40cqw; height: auto; translate: -50% -50%; }
+.tile--color { display: flex; } .tile--color > i { flex: 1; }
+.tile--type { background: var(--stone); } .tile--type > span { position: absolute; inset: 0; display: grid; place-items: center; font: var(--head-font); font-size: min(60cqh, 34cqw); }
+.tile--files { display: grid; place-items: center; background: var(--accent); color: var(--on-accent); } .tile--files > svg { inset: auto; position: static; width: 34cqh; height: 34cqh; }

@@ -1,0 +1,543 @@
+{
+ "name": "Ostrand",
+ "id": "ostrand",
+ "description": "Five ferry lines between the mainland and nine islands. Clear at a glance.",
+ "version": "2.1",
+ "updated": "2026-12-29",
+ "contact": "The Ostrand brand team",
+ "sources": [
+  {
+   "id": "guide",
+   "title": "Ostrand brand guideline 2.1, PDF, 15 pages, March 2026"
+  },
+  {
+   "id": "files",
+   "title": "Folder with 8 logo files, 18 icons, 4 illustrations and Archivo"
+  }
+ ],
+ "colors": [
+  {
+   "name": "Core",
+   "colors": [
+    {
+     "name": "Ferry green",
+     "id": "green",
+     "hex": "#0E4A3A",
+     "cmyk": "86 45 75 46",
+     "role": "Signs, uniforms, the hull",
+     "share": 45,
+     "from": "guide, page 6"
+    },
+    {
+     "name": "White",
+     "id": "white",
+     "hex": "#FFFFFF",
+     "cmyk": "0 0 0 0",
+     "role": "Backgrounds, text on green",
+     "share": 25,
+     "from": "guide, page 6"
+    },
+    {
+     "name": "Foam",
+     "id": "foam",
+     "hex": "#E6F1EB",
+     "cmyk": "10 1 9 0",
+     "role": "Quiet backgrounds",
+     "share": 12,
+     "from": "guide, page 6"
+    },
+    {
+     "name": "Signal yellow",
+     "id": "yellow",
+     "hex": "#FFC629",
+     "cmyk": "0 22 90 0",
+     "role": "The one thing to see first",
+     "share": 8,
+     "from": "guide, page 6. Page 14 says #FFC72C, see NOTES.md"
+    },
+    {
+     "name": "Night",
+     "id": "night",
+     "hex": "#0A2620",
+     "cmyk": "85 60 70 75",
+     "role": "Text, dark backgrounds",
+     "share": 10,
+     "from": "guide, page 6"
+    }
+   ]
+  },
+  {
+   "name": "Lines",
+   "colors": [
+    {
+     "name": "Buoy",
+     "id": "buoy",
+     "hex": "#D93A24",
+     "role": "Line 1 to Norhavn",
+     "from": "guide, page 7"
+    },
+    {
+     "name": "Harbour",
+     "id": "harbour",
+     "hex": "#1B63A8",
+     "role": "Line 2 to Lille Eik",
+     "from": "guide, page 7"
+    },
+    {
+     "name": "Moss",
+     "id": "moss",
+     "hex": "#3F7A2A",
+     "role": "Line 3 to Sandvar",
+     "from": "guide, page 7"
+    },
+    {
+     "name": "Heather",
+     "id": "heather",
+     "hex": "#8A3B7A",
+     "role": "Line 4 to Tolm",
+     "from": "guide, page 7"
+    },
+    {
+     "name": "Slate",
+     "id": "slate",
+     "hex": "#4A5A63",
+     "role": "Line 5 to Ytre Holm",
+     "from": "guide, page 7"
+    }
+   ]
+  }
+ ],
+ "pairs": [
+  {
+   "text": "night",
+   "on": "white",
+   "from": "guide, page 6"
+  },
+  {
+   "text": "green",
+   "on": "white",
+   "from": "guide, page 6"
+  },
+  {
+   "text": "night",
+   "on": "foam",
+   "from": "guide, page 6"
+  },
+  {
+   "text": "green",
+   "on": "foam",
+   "from": "guide, page 6"
+  },
+  {
+   "text": "night",
+   "on": "yellow",
+   "from": "guide, page 6"
+  },
+  {
+   "text": "green",
+   "on": "yellow",
+   "from": "guide, page 6"
+  },
+  {
+   "text": "white",
+   "on": "green",
+   "from": "guide, page 6"
+  },
+  {
+   "text": "yellow",
+   "on": "green",
+   "from": "guide, page 6"
+  },
+  {
+   "text": "white",
+   "on": "night",
+   "from": "guide, page 6"
+  },
+  {
+   "text": "yellow",
+   "on": "night",
+   "from": "guide, page 6"
+  },
+  {
+   "text": "white",
+   "on": "buoy",
+   "from": "guide, page 7"
+  },
+  {
+   "text": "white",
+   "on": "harbour",
+   "from": "guide, page 7"
+  },
+  {
+   "text": "white",
+   "on": "moss",
+   "from": "guide, page 7"
+  },
+  {
+   "text": "white",
+   "on": "heather",
+   "from": "guide, page 7"
+  },
+  {
+   "text": "white",
+   "on": "slate",
+   "from": "guide, page 7"
+  }
+ ],
+ "theme": {
+  "page": "white",
+  "ink": "night",
+  "accent": "green",
+  "onAccent": "white",
+  "radius": {
+   "control": 6,
+   "card": 6
+  }
+ },
+ "type": {
+  "strong": 600,
+  "families": [
+   {
+    "id": "archivo",
+    "name": "Archivo",
+    "files": [
+     {
+      "src": "fonts/archivo.woff2"
+     }
+    ],
+    "fallback": "Arial, sans-serif",
+    "license": "SIL Open Font License 1.1, by Omnibus-Type. Read from the font file"
+   }
+  ],
+  "roles": {
+   "headline": "headline",
+   "title": "title",
+   "text": "text"
+  },
+  "styles": [
+   {
+    "name": "Sign",
+    "family": "archivo",
+    "size": 120,
+    "weight": 700,
+    "weightName": "Bold",
+    "stretch": "125%",
+    "line": 1,
+    "tracking": -0.02,
+    "use": "Destinations and posters.",
+    "range": {
+     "size": [
+      64,
+      200
+     ],
+     "line": [
+      1,
+      1.1
+     ]
+    }
+   },
+   {
+    "name": "Headline",
+    "family": "archivo",
+    "size": 64,
+    "weight": 700,
+    "weightName": "Bold",
+    "stretch": "125%",
+    "line": 1.05,
+    "tracking": -0.02,
+    "use": "One per page.",
+    "range": {
+     "size": [
+      32,
+      96
+     ],
+     "line": [
+      1,
+      1.1
+     ]
+    }
+   },
+   {
+    "name": "Title",
+    "family": "archivo",
+    "size": 28,
+    "weight": 600,
+    "weightName": "SemiBold",
+    "line": 1.2,
+    "tracking": -0.01,
+    "use": "Names a section."
+   },
+   {
+    "name": "Text",
+    "family": "archivo",
+    "size": 17,
+    "weight": 400,
+    "weightName": "Regular",
+    "line": 1.5,
+    "tracking": 0,
+    "use": "Everything longer than a line.",
+    "range": {
+     "line": [
+      1.45,
+      1.6
+     ]
+    }
+   },
+   {
+    "name": "Timetable",
+    "family": "archivo",
+    "size": 20,
+    "weight": 500,
+    "weightName": "Medium",
+    "line": 1.4,
+    "tracking": 0,
+    "use": "Times. Always with equal-width numbers."
+   }
+  ]
+ },
+ "logos": [
+  {
+   "name": "Logo",
+   "id": "logo",
+   "clear": 0.37,
+   "min": "6 mm high in print",
+   "files": [
+    {
+     "name": "Green",
+     "id": "green",
+     "src": "downloads/logos/ostrand-logo-green.svg",
+     "grounds": [
+      "white",
+      "foam"
+     ]
+    },
+    {
+     "name": "Yellow decks",
+     "id": "green-yellow",
+     "src": "downloads/logos/ostrand-logo-green-yellow.svg",
+     "grounds": [
+      "white",
+      "foam"
+     ]
+    },
+    {
+     "name": "Yellow decks",
+     "id": "white-yellow",
+     "src": "downloads/logos/ostrand-logo-white-yellow.svg",
+     "grounds": [
+      "green",
+      "night"
+     ]
+    },
+    {
+     "name": "White",
+     "id": "white",
+     "src": "downloads/logos/ostrand-logo-white.svg",
+     "grounds": [
+      "green",
+      "night",
+      "buoy",
+      "harbour",
+      "moss",
+      "heather",
+      "slate"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Symbol",
+   "id": "symbol",
+   "clear": 0.37,
+   "note": "Works alone where the name is close by: app icon, flags, the stern.",
+   "files": [
+    {
+     "name": "Green",
+     "id": "green",
+     "src": "downloads/logos/ostrand-symbol-green.svg",
+     "grounds": [
+      "white",
+      "foam"
+     ]
+    },
+    {
+     "name": "Yellow decks",
+     "id": "green-yellow",
+     "src": "downloads/logos/ostrand-symbol-green-yellow.svg",
+     "grounds": [
+      "white",
+      "foam"
+     ]
+    },
+    {
+     "name": "Yellow decks",
+     "id": "white-yellow",
+     "src": "downloads/logos/ostrand-symbol-white-yellow.svg",
+     "grounds": [
+      "green",
+      "night"
+     ]
+    },
+    {
+     "name": "White",
+     "id": "white",
+     "src": "downloads/logos/ostrand-symbol-white.svg",
+     "grounds": [
+      "green",
+      "night",
+      "buoy",
+      "harbour",
+      "moss",
+      "heather",
+      "slate"
+     ]
+    }
+   ]
+  }
+ ],
+ "icons": {
+  "sizes": [
+   20,
+   24,
+   32,
+   48
+  ],
+  "colors": [
+   "night",
+   "green",
+   "white"
+  ],
+  "list": [
+   {
+    "id": "ferry",
+    "name": "Ferry",
+    "group": "Getting there",
+    "words": "boat ship line",
+    "src": "downloads/icons/ferry.svg"
+   },
+   {
+    "id": "timetable",
+    "name": "Timetable",
+    "group": "Getting there",
+    "words": "clock time departures",
+    "src": "downloads/icons/timetable.svg"
+   },
+   {
+    "id": "ticket",
+    "name": "Ticket",
+    "group": "Getting there",
+    "words": "fare buy",
+    "src": "downloads/icons/ticket.svg"
+   },
+   {
+    "id": "bus",
+    "name": "Bus",
+    "group": "Getting there",
+    "words": "connection",
+    "src": "downloads/icons/bus.svg"
+   },
+   {
+    "id": "car",
+    "name": "Car deck",
+    "group": "Getting there",
+    "words": "vehicle",
+    "src": "downloads/icons/car.svg"
+   },
+   {
+    "id": "bike",
+    "name": "Bikes",
+    "group": "Getting there",
+    "words": "bicycle cycle",
+    "src": "downloads/icons/bike.svg"
+   },
+   {
+    "id": "cafe",
+    "name": "Café",
+    "group": "On board",
+    "words": "coffee food",
+    "src": "downloads/icons/cafe.svg"
+   },
+   {
+    "id": "toilets",
+    "name": "Toilets",
+    "group": "On board",
+    "words": "restroom wc",
+    "src": "downloads/icons/toilets.svg"
+   },
+   {
+    "id": "wifi",
+    "name": "Wi-Fi",
+    "group": "On board",
+    "words": "internet",
+    "src": "downloads/icons/wifi.svg"
+   },
+   {
+    "id": "pets",
+    "name": "Pets",
+    "group": "On board",
+    "words": "dog paw animals",
+    "src": "downloads/icons/pets.svg"
+   },
+   {
+    "id": "luggage",
+    "name": "Luggage",
+    "group": "On board",
+    "words": "suitcase bags",
+    "src": "downloads/icons/luggage.svg"
+   },
+   {
+    "id": "lifebuoy",
+    "name": "Lifebuoy",
+    "group": "Safety",
+    "words": "rescue emergency",
+    "src": "downloads/icons/lifebuoy.svg"
+   },
+   {
+    "id": "exit",
+    "name": "Exit",
+    "group": "Safety",
+    "words": "way out",
+    "src": "downloads/icons/exit.svg"
+   },
+   {
+    "id": "information",
+    "name": "Information",
+    "group": "Safety",
+    "words": "help desk",
+    "src": "downloads/icons/information.svg"
+   },
+   {
+    "id": "wind",
+    "name": "Strong wind",
+    "group": "Safety",
+    "words": "weather delay",
+    "src": "downloads/icons/wind.svg"
+   },
+   {
+    "id": "lift",
+    "name": "Lift",
+    "group": "Moving around",
+    "words": "elevator",
+    "src": "downloads/icons/lift.svg"
+   },
+   {
+    "id": "ramp",
+    "name": "Ramp",
+    "group": "Moving around",
+    "words": "step free access",
+    "src": "downloads/icons/ramp.svg"
+   },
+   {
+    "id": "stairs",
+    "name": "Stairs",
+    "group": "Moving around",
+    "words": "steps",
+    "src": "downloads/icons/stairs.svg"
+   }
+  ]
+ },
+ "todo": [
+  "six of the 24 icons were not in the folder",
+  "the smallest logo size on screens"
+ ]
+}

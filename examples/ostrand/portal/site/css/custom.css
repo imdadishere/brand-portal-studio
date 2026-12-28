@@ -1,0 +1,41 @@
+/* Ostrand: green, wide and flat. Pictures are cut by the horizon, nothing floats. The brand has no motion rules, so nothing here moves on its own. */
+.nav { --logo-h: 1.65rem; }
+.opening { min-height: calc(100svh - var(--dock)); justify-content: space-between; background: var(--foam); }
+.opening > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.opening > :not(svg) { position: relative; }
+.opening h1 { color: var(--green); font-size: clamp(2.5rem, calc(var(--cw) * 8.6), calc(170 * var(--u))); }
+.opening__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; color: var(--white); }
+.opening .btn { background: var(--yellow); color: var(--night); } .opening .btn--quiet { background: none; color: var(--white); box-shadow: inset 0 0 0 1px var(--white); }
+.chapter h2 { color: var(--green); }
+@media (max-width: 899px) { .opening > svg { width: 215%; max-width: none; left: -115%; } }     /* the ferry stays in the picture */
+
+@media (min-width: 900px) { .bento { grid-template-areas:
+  "logo logo logo logo logo sign sign sign sign sign sign sign"
+  "logo logo logo logo logo sign sign sign sign sign sign sign"
+  "logo logo logo logo logo pic  pic  pic  pic  icon icon icon"
+  "col  col  col  type type pic  pic  pic  pic  icon icon icon"
+  "col  col  col  type type pic  pic  pic  pic  use  use  get "
+  "col  col  col  type type pic  pic  pic  pic  use  use  get "; }
+  .t-logo { grid-area: logo; } .t-sign { grid-area: sign; } .t-pic { grid-area: pic; } .t-icon { grid-area: icon; } .t-col { grid-area: col; } .t-type { grid-area: type; } .t-use { grid-area: use; } .t-get { grid-area: get; } }
+.tile > svg { transition: transform .5s var(--ease); }
+.t-logo { background: var(--green); } .t-logo > svg { inset: 0; margin: auto; width: min(38cqw, 58cqh); } .t-logo:hover > svg { transform: translateX(8cqw); }
+.t-sign { background: var(--harbour); color: var(--white); display: flex; align-items: stretch; }
+.t-sign > i { flex: none; width: 100cqh; max-width: 34cqw; display: grid; place-items: center; font: var(--head-font); font-stretch: 125%; font-size: min(68cqh, 24cqw); }
+.t-sign > span { flex: 1; display: flex; align-items: center; padding-inline: 5cqw; background: var(--green); font: var(--head-font); font-stretch: 125%; font-size: min(40cqh, 9.6cqw); letter-spacing: -.02em; white-space: nowrap; }
+.t-icon { background: var(--foam); color: var(--green); } .t-icon .tile__in { display: grid; grid-template-columns: repeat(3, auto); place-content: center; gap: 11cqh 11cqw; } .t-icon svg { width: min(16cqw, 24cqh); height: auto; }
+.t-col { display: flex; } .t-col > i { flex: var(--n); transition: flex .4s var(--ease); } .t-col:hover > i:nth-child(4) { flex: 40; }
+.t-type { background: var(--yellow); } .t-type .tile__in { display: grid; place-items: center; font: var(--head-font); font-stretch: 125%; font-size: min(44cqw, 60cqh); letter-spacing: -.03em; }
+.t-use { background: var(--night); } .t-use > svg { inset: 14cqh 0 auto; margin-inline: auto; width: min(58cqw, 90cqh); height: auto; } .t-use:hover > svg { transform: translateY(-4cqh); }
+.t-get { background: var(--foam); color: var(--green); } .t-get > svg { inset: 0; margin: auto; width: min(3.5rem, 40cqmin); height: min(3.5rem, 40cqmin); }
+@media (max-width: 899px) { .t-sign, .t-pic { grid-column: 1 / -1; } .t-pic { grid-row: span 2; } .t-use > svg { inset: 34cqh 0 auto; } }
+
+/* The sign maker */
+.sg-stage { background: linear-gradient(var(--foam) 66%, var(--green) 66%); } .sg-stage::before { content: ""; position: absolute; left: 24%; right: 24%; top: 50%; bottom: 0; border: solid var(--night); border-width: 0 .75rem; }     /* it stands on the quay, on two posts */ .sg-stage canvas { position: relative; width: 92%; height: auto; box-shadow: 0 1.5rem 3rem -1rem color-mix(in srgb, var(--night) 40%, transparent); }
+.sg { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr)); gap: .25rem; margin-inline: -.375rem; } .sg button { height: 2.5rem; display: grid; place-items: center; border-radius: var(--r-control); color: var(--green); } .sg button[aria-pressed=true] { background: var(--green); color: var(--white); } .sg button:disabled { opacity: .3; cursor: default; }
+@media (hover: hover) { .sg button:not([aria-pressed=true]):not(:disabled):hover { background: var(--soft); } }
+
+/* Network map, times, rules for pictures */
+.map { background: var(--foam); border-radius: var(--r-card); } .map text { font: 600 20px var(--font-text); fill: var(--night); } .map .n { fill: var(--white); font-weight: 700; } @media (max-width: 899px) { .map text { font-size: 34px; } .map .n { font-size: 28px; } }
+.times { width: 100%; border-collapse: collapse; font-size: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; } .times :is(th, td) { padding: .75rem 0; border-bottom: 1px solid var(--line); text-align: start; } .times th { font-weight: 400; font-size: 1rem; color: var(--quiet); } .times td:last-child, .times th:last-child { text-align: end; }
+.line { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; margin-inline-end: .7em; border-radius: var(--r-control); color: var(--white); font-weight: 700; }
+.pairs figure svg { width: 64%; height: auto; }

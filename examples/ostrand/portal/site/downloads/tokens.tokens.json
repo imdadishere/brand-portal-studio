@@ -1,0 +1,248 @@
+{
+  "$description": "Ostrand brand tokens, 2026-12-29. Format: Design Tokens Community Group, 2025.10",
+  "color": {
+    "$type": "color",
+    "core": {
+      "green": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0549,
+            0.2902,
+            0.2275
+          ],
+          "alpha": 1,
+          "hex": "#0e4a3a"
+        },
+        "$description": "Signs, uniforms, the hull"
+      },
+      "white": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#ffffff"
+        },
+        "$description": "Backgrounds, text on green"
+      },
+      "foam": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.902,
+            0.9451,
+            0.9216
+          ],
+          "alpha": 1,
+          "hex": "#e6f1eb"
+        },
+        "$description": "Quiet backgrounds"
+      },
+      "yellow": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.7765,
+            0.1608
+          ],
+          "alpha": 1,
+          "hex": "#ffc629"
+        },
+        "$description": "The one thing to see first"
+      },
+      "night": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0392,
+            0.149,
+            0.1255
+          ],
+          "alpha": 1,
+          "hex": "#0a2620"
+        },
+        "$description": "Text, dark backgrounds"
+      }
+    },
+    "lines": {
+      "buoy": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.851,
+            0.2275,
+            0.1412
+          ],
+          "alpha": 1,
+          "hex": "#d93a24"
+        },
+        "$description": "Line 1 to Norhavn"
+      },
+      "harbour": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1059,
+            0.3882,
+            0.6588
+          ],
+          "alpha": 1,
+          "hex": "#1b63a8"
+        },
+        "$description": "Line 2 to Lille Eik"
+      },
+      "moss": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2471,
+            0.4784,
+            0.1647
+          ],
+          "alpha": 1,
+          "hex": "#3f7a2a"
+        },
+        "$description": "Line 3 to Sandvar"
+      },
+      "heather": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5412,
+            0.2314,
+            0.4784
+          ],
+          "alpha": 1,
+          "hex": "#8a3b7a"
+        },
+        "$description": "Line 4 to Tolm"
+      },
+      "slate": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2902,
+            0.3529,
+            0.3882
+          ],
+          "alpha": 1,
+          "hex": "#4a5a63"
+        },
+        "$description": "Line 5 to Ytre Holm"
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "archivo": {
+      "$value": [
+        "Archivo",
+        "Arial",
+        "sans-serif"
+      ]
+    }
+  },
+  "type": {
+    "$type": "typography",
+    "sign": {
+      "$value": {
+        "fontFamily": "{font.archivo}",
+        "fontSize": {
+          "value": 120,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": -2.4,
+          "unit": "px"
+        },
+        "lineHeight": 1
+      },
+      "$description": "Destinations and posters."
+    },
+    "headline": {
+      "$value": {
+        "fontFamily": "{font.archivo}",
+        "fontSize": {
+          "value": 64,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": -1.28,
+          "unit": "px"
+        },
+        "lineHeight": 1.05
+      },
+      "$description": "One per page."
+    },
+    "title": {
+      "$value": {
+        "fontFamily": "{font.archivo}",
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "fontWeight": 600,
+        "letterSpacing": {
+          "value": -0.28,
+          "unit": "px"
+        },
+        "lineHeight": 1.2
+      },
+      "$description": "Names a section."
+    },
+    "text": {
+      "$value": {
+        "fontFamily": "{font.archivo}",
+        "fontSize": {
+          "value": 17,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.5
+      },
+      "$description": "Everything longer than a line."
+    },
+    "timetable": {
+      "$value": {
+        "fontFamily": "{font.archivo}",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
+        "fontWeight": 500,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.4
+      },
+      "$description": "Times. Always with equal-width numbers."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "card": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    }
+  }
+}

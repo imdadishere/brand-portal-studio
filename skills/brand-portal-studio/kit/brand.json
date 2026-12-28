@@ -1,0 +1,35 @@
+{
+  "_help": "The facts about the brand, each with the place it came from. Every field is explained in references/brand-json.md. Delete this line when you fill it in.",
+  "name": "Your brand",
+  "id": "your-brand",
+  "description": "One sentence about what the brand is, in the brand's own words.",
+  "version": "1.0",
+  "updated": "2026-01-01",
+  "contact": "The brand team",
+  "sources": [{ "id": "guide", "title": "Brand guideline, PDF, 24 pages" }],
+  "colors": [
+    { "name": "Core", "colors": [
+      { "name": "Ink", "id": "ink", "hex": "#1C1C1A", "role": "Text", "share": 25, "from": "guide, page 1" },
+      { "name": "White", "id": "white", "hex": "#FFFFFF", "role": "Backgrounds", "share": 60, "from": "guide, page 1" },
+      { "name": "Stone", "id": "stone", "hex": "#E4E2DD", "role": "Panels", "share": 15, "from": "guide, page 1" }
+    ] }
+  ],
+  "pairs": [{ "text": "ink", "on": "white" }, { "text": "white", "on": "ink" }, { "text": "ink", "on": "stone" }],
+  "theme": { "page": "white", "ink": "ink", "accent": "ink", "radius": { "control": 6, "card": 10 } },
+  "type": {
+    "families": [{ "id": "main", "name": "Arial", "files": [], "fallback": "Helvetica, sans-serif", "license": "Comes with the computer" }],
+    "roles": { "headline": "headline", "title": "title", "text": "text" },
+    "styles": [
+      { "name": "Headline", "id": "headline", "family": "main", "size": 80, "weight": 700, "line": 1.0, "tracking": -0.03, "use": "One per layout", "range": { "size": [40, 160], "line": [0.95, 1.1], "tracking": [-0.04, -0.01] } },
+      { "name": "Title", "id": "title", "family": "main", "size": 28, "weight": 700, "line": 1.15, "tracking": -0.02, "use": "Names a section" },
+      { "name": "Text", "id": "text", "family": "main", "size": 16, "weight": 400, "line": 1.5, "tracking": 0, "use": "Everything longer than a line", "range": { "size": [14, 20], "line": [1.4, 1.6] } }
+    ]
+  },
+  "logos": [
+    { "name": "Logo", "id": "logo", "clear": 0.5, "min": "24 px high", "files": [
+      { "name": "Ink", "id": "ink", "src": "downloads/logos/your-brand-ink.svg", "grounds": ["white", "stone"] },
+      { "name": "White", "id": "white", "src": "downloads/logos/your-brand-white.svg", "grounds": ["ink"] }
+    ] }
+  ],
+  "todo": []
+}
