@@ -83,11 +83,13 @@ menu at the same time.
 - **Nothing is cut by accident.** Words and logos keep their distance from the edge.
 - It fits on one screen on a laptop and on a 2K monitor.
 
-Sizes inside a tile: `cqw` and `cqh` measure the tile, but only on something inside it. Put them on `.tile__in` or a child, never on the tile.
+Sizes inside a tile: `cqw` and `cqh` measure the tile, but only on something inside it. Put them on `.tile__in` or a child, never on the tile. In your own parts, `cqh` is zero
+as long as the part around it has no height of its own, and then a picture disappears without a message.
 
 ## What never to repeat
 
-These are the habits that make a page look made by a machine. They are fine only when the brand itself works that way.
+These are the habits that make a page look made by a machine. They are fine when the brand itself works that way, and then you keep them: a brand that sets the important word of every
+headline in italics gets exactly that (`roles.emphasis`).
 
 - cream paper, a high-contrast serif and terracotta. Near-black with one neon color. Purple gradients
 - everything in the same rounded card with the same soft shadow

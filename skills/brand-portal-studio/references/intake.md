@@ -8,12 +8,12 @@ normal. Say thank you, sort it, and tell them what you make of it.
 ## Reading each kind of source
 
 **PDF guideline**
-- Read the text for values. HEX, CMYK, sizes and rules come from the text, never from a picture of the page.
+- Read the text for values: `scripts/pdf.mjs guide.pdf --text 1-9`, with font, size and color of every line. HEX, CMYK, sizes and rules come from the text, never from a picture of the page.
 - Then look at every page, because half of a guideline is in what it shows. If your PDF tool can't show pages, run `scripts/pdf.mjs`.
-- Note the page number of every value. It goes into `from`.
+- Note the page of every value. It goes into `from`. Count the pages of the file, the first one is 1, because printed numbers often start later.
 - The logo, the icons and the patterns are usually inside as real vectors. `pdf.mjs --shapes 5` shows where they sit, `--svg 5 --cut left,top,width,height --one #HEX`
   takes one out as a clean SVG. Compare it with the page, use it, and still ask for the original. Never take a font out of a PDF.
-- `pdf.mjs --pictures` saves the photos. Being in the PDF doesn't mean they may go online: ask. Look at each one alone, because a PDF also keeps what was
+- `pdf.mjs --pictures` saves the photos, and pictures with a cut-out background as PNG. Being in the PDF doesn't mean they may go online: ask. Look at each one alone, because a PDF also keeps what was
   covered up, such as an old screenshot under a new design.
 - The drawn shapes tell you the colors that are really used. Compare them with the printed values.
 - Mock-ups carry names, phone numbers and mail addresses, mostly on business cards. Leave those pictures out.
@@ -59,6 +59,7 @@ Suggest one and say why, in one line. Usual order: what the owner says now, then
 then what the website does. For colors, the value in the logo file is a strong hint.
 Typical cases: a yellow with two HEX values, a font that changed on the website, "24 icons" and a folder with 18, a rule that breaks
 another rule. Put each into `NOTES.md` with the decision.
+The other way round happens too: one name for two different colors. Give the second a plain working name ("Secondary Peach"), put the question into `todo`, and say that the name is yours.
 
 **When a rule can't be read.** Guidelines often allow text that is too faint. Don't hide it and don't quietly change their color.
 Say the number, use a readable pair of their own colors on the portal, keep the original pair for large words, and let them decide.
@@ -130,6 +131,7 @@ Go through the material once only for this. Leave out, and tell them that you di
 - **Showing a font on a page** and **letting people download it** are two different permissions. Many licenses allow neither without paying.
   Look at the license text or the font file (`font.mjs info`), and write the result into `license`.
 - Open Font License: you may use, convert and pass it on. Name it, and link to its source.
-- Not sure: show the type as outlined words or a picture, use the fallback for text, and tell them what to buy or ask.
+- Not known, and the portal stays on this computer: use the brand's fonts, write "not known" into `license` and tell them. The build reminds you every time. Before it goes online or to
+  anyone else, somebody has to find out. No permission in the end: show the type as outlined words, use the fallback for text, and tell them what to buy or ask.
 - Photos, music, icons and customer logos: only with permission. Icon sets need their license named somewhere.
 - You are not a lawyer. Say what the text says, not what it means in court.

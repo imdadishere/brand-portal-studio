@@ -42,7 +42,7 @@ Ready pieces: `.pairs` (right and wrong), `.answers` (short answer, long one on 
 | **Layout** | Where things sit in a format | There are grid rules or fixed formats | `layout` | Grid theory without a real layout |
 | **Icons** | Which icon, which size | There is a set | `icons` | A picture of all icons that nobody can copy |
 | **Illustration** | What our pictures are made of | There is a style with rules | `gallery`, `parts` | Showing pictures without saying what makes them ours |
-| **Photography** | Would this photo fit | There are real photos and permission | `gallery` | Adjectives. Better: three that fit, three that don't, and why |
+| **Photography** | Would this photo fit | There are real photos and permission | `gallery` | Adjectives. Better: three that fit, three that don't, and why. Clear rules but no photo you may show: keep the rules, as two short lists |
 | **Pattern, graphic device** | How to use it, how to cut it | It exists | `pattern`, or one of your own if it follows a rule | Letting people stretch or recolor it freely |
 | **Motion** | How things move here | There are rules or clips | `motion`, clips that play when seen | Curves on a grid. Inventing motion for a brand that has none |
 | **Sound** | Which sound, where | There are files | audio with a clear play button | Sound that starts by itself |

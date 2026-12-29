@@ -27,7 +27,7 @@ for (const p of B.pairs ||= []) { p.ratio = +ratio(col(p.text, 'pairs'), col(p.o
 const t = B.theme || {}, T = { page: col(t.page, 'theme.page'), ink: col(t.ink, 'theme.ink'), accent: col(t.accent, 'theme.accent') };
 const tint = (h) => { const v = rgb(h).map((c) => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4), l = Math.cbrt(.4122214708 * v[0] + .5363325363 * v[1] + .0514459929 * v[2]), m = Math.cbrt(.2119034982 * v[0] + .6806995451 * v[1] + .1073969566 * v[2]), s = Math.cbrt(.0883024619 * v[0] + .2817188376 * v[1] + .6299787005 * v[2]); return { light: .2104542553 * l + .793617785 * m - .0040720468 * s, color: Math.hypot(1.9779984951 * l - 2.428592205 * m + .4505937099 * s, .0259040371 * l + .7827717662 * m - .808675766 * s) }; };
 { const p = tint(T.page), calm = p.light > .5 ? p.light > .93 && p.color < .022 : p.light < .32 && p.color < .055; if (!calm && !t.loud) stop(`theme.page ${T.page} is a color, not a calm ground. On a colored page the brand's own colors disappear and long reading gets tiring. Use white, black, or a very light or very dark tint. Only if the owner really asks for it: "loud": "who asked, and when" in theme`); }
-T.surface = t.surface ? col(t.surface, 'theme.surface') : T.page === '#FFFFFF' ? '#FFFFFF' : ratio(T.ink, '#FFFFFF') > ratio(T.ink, '#000000') ? '#FFFFFF' : mix(T.ink, T.page, .06);
+T.surface = t.surface ? col(t.surface, 'theme.surface') : ratio(T.ink, '#FFFFFF') <= ratio(T.ink, '#000000') ? mix(T.ink, T.page, .06) : C.some((c) => ratio(c.hex, '#FFFFFF') < 1.03) ? '#FFFFFF' : T.page;      // white panels only when the brand has a white
 const read = (from, on) => { for (let k = .6; k <= 1; k += .02) { const h = mix(from, on, k); if (ratio(h, T.page) >= 4.8 && ratio(h, T.surface) >= 4.8 && ratio(h, mix(T.ink, T.page, .06)) >= 4.5) return h; } return from; };
 T.quiet = t.quiet ? col(t.quiet, 'theme.quiet') : read(T.ink, T.page); T.line = t.line ? col(t.line, 'theme.line') : mix(T.ink, T.page, .15);
 T.onAccent = t.onAccent ? col(t.onAccent, 'theme.onAccent') : [T.page, T.ink, '#FFFFFF', '#000000'].reduce((a, b) => ratio(b, T.accent) > ratio(a, T.accent) + (ratio(a, T.accent) >= 4.5 ? 99 : 0) ? b : a);
@@ -46,16 +46,19 @@ for (const f of Y.families) {
     if (i && i.embedding === 'restricted') stop(`${x.src}: the font file is marked "restricted". It may not be embedded in a website without a license that says so`);
     if (kind !== 'woff2') tell.push(`${x.src} is ${kind}. If the license allows converting, "node font.mjs woff2" makes it about half the size.`);
   }
-  if (!f.license) tell.push(`Font "${f.name}": no license noted. The portal must not be public before someone knows it (field "license").`);
+  if (!f.license || /unknown|not known|unclear|\?/i.test(f.license)) tell.push(`Font "${f.name}": the license is not known. Fine on this computer, but nothing goes online or to anyone else before somebody knows it (field "license").`);
   f.stack = [`"${f.name}"`, stand && `"${stand}"`, f.fallback || 'system-ui, sans-serif'].filter(Boolean).join(', ');
 }
 const fam = (id) => Y.families.find((f) => f.id === id);
 for (const s of Y.styles) { s.id ||= slug(s.name); if (!fam(s.family)) stop(`type style "${s.name}" uses the family "${s.family}", which is not in type.families`); for (const k of ['size', 'line', 'weight']) if (typeof s[k] !== 'number') stop(`type style "${s.name}": "${k}" has to be a number`); if (s.line > 4) stop(`type style "${s.name}": write the line height as a factor, 1.2 and not ${s.line}`); if (Math.abs(s.tracking || 0) > .5) stop(`type style "${s.name}": write the tracking in em, -0.02 and not ${s.tracking}`); }
-const roles = Y.roles || {}, role = (r, alt) => Y.styles.find((s) => s.id === roles[r]) || Y.styles.find((s) => s.id === alt) || Y.styles[0], head = role('headline'), sub = role('title', roles.headline), body = role('text', (Y.styles.find((s) => s.size >= 14 && s.size <= 20) || {}).id);
+const roles = Y.roles || {}, role = (r, alt) => Y.styles.find((s) => s.id === roles[r]) || Y.styles.find((s) => s.id === alt) || Y.styles[0], head = role('headline'), sub = role('title', roles.headline), body = role('text', (Y.styles.find((s) => s.size >= 14 && s.size <= 20) || {}).id), lean = Y.styles.find((s) => s.id === roles.emphasis);
 const one = (s) => s ? `${s.style === 'italic' ? 'italic ' : ''}${s.weight} 1em/${s.line} ${fam(s.family)?.stack || 'system-ui'}` : 'inherit';
 
 /* ── Shapes, layout, logos, patterns, icons ── */
-const own = (svg, key) => { const ids = [...svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]); for (const i of ids) svg = svg.replaceAll(`id="${i}"`, `id="${key}-${i}"`).replaceAll(`url(#${i})`, `url(#${key}-${i})`).replaceAll(`href="#${i}"`, `href="#${key}-${i}"`); return svg; };
+const own = (svg, key) => { const ids = [...svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]); for (const i of ids) svg = svg.replaceAll(`id="${i}"`, `id="${key}-${i}"`).replaceAll(`url(#${i})`, `url(#${key}-${i})`).replaceAll(`href="#${i}"`, `href="#${key}-${i}"`);
+  if (!/<style/.test(svg)) return svg;                              // Illustrator calls the colors of every file .cls-1. On one page the last file would color all the others
+  const names = new Set([...svg.matchAll(/\sclass="([^"]+)"/g)].flatMap((m) => m[1].trim().split(/\s+/)));
+  return svg.replace(/\sclass="([^"]+)"/g, (_, c) => ` class="${c.trim().split(/\s+/).map((x) => `${key}-${x}`).join(' ')}"`).replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (_, a, css, z) => { if (/(^|[},])\s*[a-z][\w-]*\s*[{,]/i.test(css.replace(/@[^{]+\{/g, ''))) tell.push(`${key}: its style block colors every shape on the page, not only its own. Write the colors onto the shapes (fill="...")`); return a + css.replace(/\.([A-Za-z_][\w-]*)/g, (q, n) => names.has(n) ? `.${key}-${n}` : q) + z; }); };
 const svgOf = (p, key) => { if (!has(p)) { stop('file missing: site/' + p); return ''; }
   if (/\.png$/i.test(p)) { const b = readFileSync(at(p)), x = b.readUInt32BE(16), y = b.readUInt32BE(20); tell.push(`${p} is pixels, ${x} by ${y}. It works, but nobody can enlarge it. Ask for the SVG.`); return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${x} ${y}" data-pixels><image width="${x}" height="${y}" href="data:image/png;base64,${b.toString('base64')}"/></svg>`; }
   const s = readFileSync(at(p), 'utf8').replace(/<\?xml[\s\S]*?\?>|<!DOCTYPE[\s\S]*?>|<!--[\s\S]*?-->|<metadata[\s\S]*?<\/metadata>|<title>[\s\S]*?<\/title>/g, '').trim(); if (!/viewBox=/.test(s)) stop(p + ' has no viewBox, so it cannot be resized'); if (/<script|\son\w+=/i.test(s)) stop(p + ' contains a script. Take it out'); if (/<text[\s>]/.test(s)) tell.push(p + ' contains live text. Outline it, or it changes on computers without the font.'); if (/<image[\s>]/.test(s)) tell.push(p + ' has a pixel image inside. Ask for the real vector file.'); return own(s, key); };
@@ -63,7 +66,7 @@ for (const v of B.logos ||= []) { v.id ||= slug(v.name); for (const f of v.files
 for (const p of B.patterns ||= []) { p.id ||= slug(p.name); if (p.src) p.svg = svgOf(p.src, p.id); (p.pairs ||= []).forEach((x) => Object.keys(x).forEach((k) => k !== 'name' && col(x[k], `pattern "${p.name}"`))); if (!p.pairs.length) stop(`pattern "${p.name}" needs at least one color pair`); }
 if (B.icons) for (const i of B.icons.list ||= []) { i.id ||= slug(i.name); if (i.src) i.svg = svgOf(i.src, 'icon-' + i.id); }
 if (B.motion?.src) B.motion.svg = svgOf(B.motion.src, 'motion');
-const R = { control: 8, card: 12, ...(t.radius || {}) };
+const R = { control: 8, card: 12, ...(t.radius || {}) }, corners = Object.entries(B.corners || {}).filter(([k, v]) => k !== 'from' && (typeof v === 'number' || typeof v === 'string'));      // R is only the look of this page. A rule of the brand stands in "corners"
 
 if (bad.length) { console.error('Not built. Fix these in brand.json first:\n' + bad.map((m) => '  - ' + m).join('\n')); process.exit(1); }
 
@@ -88,19 +91,19 @@ ${vars}
 ${body?.stretch ? `body { font-stretch: ${body.stretch}; }\n` : ''}
 /* Text styles */
 ${styles}
-`);
+${lean ? `\n/* Words that stand out inside a headline: <h2>Brand <em>Logo</em></h2> */\n.page :is(h1, h2, h3, .t-${head.id}) em { font-family: ${fam(lean.family).stack}; font-weight: ${lean.weight}; font-style: ${lean.style || 'normal'}; letter-spacing: ${lean.tracking || 0}em; }\n` : ''}`);
 
 /* ── js/brand.js: what the tools read. Notes about sources stay in brand.json and never go online. ── */
-const pub = JSON.parse(JSON.stringify(B, (k, v) => ['from', 'sources', 'todo', 'private', 'license'].includes(k) || k.startsWith('_') ? undefined : v)); pub.theme = T; pub.radius = R;
+const pub = JSON.parse(JSON.stringify(B, (k, v) => ['from', 'sources', 'todo', 'private', 'license'].includes(k) || k.startsWith('_') ? undefined : v)); pub.theme = T;
 put('js/brand.js', `/* Written by build.mjs from brand.json. Change values there, not here. */\nwindow.BRAND = ${JSON.stringify(pub).replace(/<\/(script)/gi, '<\\/$1')};\n`);
 
 /* ── Files for other people's tools ── */
 put('downloads/brand.css', `/* ${B.name}: colors and type as CSS. ${B.version ? 'Version ' + B.version + ', ' : ''}${when} */\n:root {\n${vars}\n}\n\n${styles.replace(/, "[^"]+ stand-in"/g, '')}\n`);
-const tokens = { $description: `${B.name} brand tokens, ${when}. Format: Design Tokens Community Group, 2025.10`, color: { $type: 'color' }, font: { $type: 'fontFamily' }, type: { $type: 'typography' }, radius: { $type: 'dimension' } };
+const tokens = { $description: `${B.name} brand tokens, ${when}. Format: Design Tokens Community Group, 2025.10`, color: { $type: 'color' }, font: { $type: 'fontFamily' }, type: { $type: 'typography' } };
 for (const g of B.colors) { const o = tokens.color[slug(g.name || 'colors')] = {}; for (const c of g.colors) o[c.id] = { $value: { colorSpace: 'srgb', components: rgb(c.hex).map((v) => +(v / 255).toFixed(4)), alpha: 1, hex: c.hex.toLowerCase() }, ...(c.role ? { $description: c.role } : {}) }; }
 for (const f of Y.families) tokens.font[f.id] = { $value: [f.name, ...(f.fallback || 'system-ui, sans-serif').split(',').map((x) => x.trim().replace(/"/g, ''))] };
-for (const s of Y.styles) tokens.type[s.id] = { $value: { fontFamily: `{font.${s.family}}`, fontSize: { value: s.size, unit: 'px' }, fontWeight: s.weight, letterSpacing: { value: +((s.tracking || 0) * s.size).toFixed(3), unit: 'px' }, lineHeight: s.line }, ...(s.use ? { $description: s.use } : {}) };
-for (const [k, v] of Object.entries(R)) if (typeof v === 'number') tokens.radius[k] = { $value: { value: v, unit: 'px' } };
+for (const s of Y.styles) tokens.type[s.id] = { $value: { fontFamily: `{font.${s.family}}`, fontSize: { value: s.size, unit: 'px' }, fontWeight: s.weight, letterSpacing: { value: +((s.tracking || 0) * s.size).toFixed(3), unit: 'px' }, lineHeight: s.line }, ...(s.use || s.style === 'italic' ? { $description: [s.style === 'italic' ? 'Set in italics.' : '', s.use || ''].join(' ').trim() } : {}) };
+for (const [k, v] of corners) if (typeof v === 'number') (tokens.radius ||= { $type: 'dimension' })[k] = { $value: { value: v, unit: 'px' } };
 put('downloads/tokens.tokens.json', JSON.stringify(tokens, null, 2) + '\n');
 put('downloads/colors.ase', ase(B.colors.map((g) => ({ name: g.name || B.name, colors: g.colors }))));
 
@@ -110,12 +113,12 @@ if (!words) tell.push('No ai.md yet. DESIGN.md has the numbers but none of the r
 const sect = (h) => { const m = words.match(new RegExp(`(?:^|\\n)## ${h}[^\\n]*\\n([\\s\\S]*?)(?=\\n## |$)`)); return m ? m[1].trim() : ''; }, ORDER = ['Overview', 'Colors', 'Typography', 'Layout', 'Elevation & Depth', 'Shapes', 'Motion & Micro-interaction', 'Voice & Content Strategy', 'Components', "Do's and Don'ts"];
 const auto = {
   Colors: '| Color | HEX | What for |\n|---|---|---|\n' + C.map((c) => `| ${c.name} | ${c.hex} | ${c.role || ''} |`).join('\n') + (B.pairs.length ? '\n\nText on color, only these pairs:\n' + B.pairs.map((p) => `- ${nm(p.text)} on ${nm(p.on)}${p.ratio < 4.5 ? ', large type only' : ''}`).join('\n') : ''),
-  Typography: Y.styles.length ? '| Style | Font | Weight | Size | Line height | Tracking | What for |\n|---|---|---|---|---|---|---|\n' + Y.styles.map((s) => `| ${s.name} | ${fam(s.family).name} | ${s.weight} | ${s.size} px | ${Math.round(s.line * 100)}% | ${+((s.tracking || 0) * 100).toFixed(2)}% | ${s.use || ''} |`).join('\n') : '',
+  Typography: Y.styles.length ? '| Style | Font | Weight | Size | Line height | Tracking | What for |\n|---|---|---|---|---|---|---|\n' + Y.styles.map((s) => `| ${s.name} | ${fam(s.family).name} | ${s.weight}${s.style === 'italic' ? ' italic' : ''} | ${s.size} px | ${Math.round(s.line * 100)}% | ${+((s.tracking || 0) * 100).toFixed(2)}% | ${s.use || ''} |`).join('\n') : '',
   Layout: (B.layout?.formats || []).map((f) => `- ${f.name}, ${f.w} × ${f.h}: margin ${f.margin} px${f.cols ? `, ${f.cols} columns` : ''}${f.rows ? `, ${f.rows} rows` : ''}${f.gap ? `, gap ${f.gap} px` : ''}`).join('\n'),
-  Shapes: `Corners: controls ${px(R.control)}, cards ${px(R.card)}.`,
+  Shapes: corners.length ? `Corners: ${corners.map(([k, v]) => `${k} ${px(v)}`).join(', ')}.` : '',
   Components: B.logos.length ? 'Logo files:\n' + B.logos.flatMap((v) => v.files.map((f) => `- ${v.name}, ${f.name}: ${f.src.replace(/^downloads\//, '')}, on ${f.grounds.map(nm).join(', ')}`)).join('\n') : '' };
 const extra = [...words.matchAll(/(?:^|\n)## ([^\n]+)/g)].map((m) => m[1].trim()).filter((h) => !ORDER.includes(h)); if (extra.length) tell.push(`ai.md has headings the DESIGN.md format does not know, they were left out: ${extra.join(', ')}. Known: ${ORDER.join(', ')}`);
-const md = `---\nversion: alpha\nname: ${q(B.name)}\n${B.description ? `description: ${q(B.description)}\n` : ''}colors:\n  primary: ${q(key.hex)}\n${C.filter((c) => c.id !== 'primary').map((c) => `  ${c.id}: ${q(c.hex)}`).join('\n')}\n${Y.styles.length ? 'typography:\n' + Y.styles.map((s) => `  ${s.id}:\n    fontFamily: ${q(fam(s.family).name)}\n    fontSize: ${s.size}px\n    fontWeight: ${s.weight}\n    lineHeight: ${s.line}\n    letterSpacing: ${s.tracking || 0}em`).join('\n') + '\n' : ''}rounded:\n${Object.entries(R).map(([k, v]) => `  ${k}: ${px(v)}`).join('\n')}\n---\n\n# ${B.name}\n\n${ORDER.map((h) => [h, [sect(h.replace(/[&']/g, (x) => x)), auto[h]].filter(Boolean).join('\n\n')]).filter((x) => x[1]).map(([h, x]) => `## ${h}\n\n${x}`).join('\n\n')}\n`;
+const md = `---\nversion: alpha\nname: ${q(B.name)}\n${B.description ? `description: ${q(B.description)}\n` : ''}colors:\n  primary: ${q(key.hex)}\n${C.filter((c) => c.id !== 'primary').map((c) => `  ${c.id}: ${q(c.hex)}`).join('\n')}\n${Y.styles.length ? 'typography:\n' + Y.styles.map((s) => `  ${s.id}:\n    fontFamily: ${q(fam(s.family).name)}\n    fontSize: ${s.size}px\n    fontWeight: ${s.weight}\n    lineHeight: ${s.line}\n    letterSpacing: ${s.tracking || 0}em`).join('\n') + '\n' : ''}${corners.length ? 'rounded:\n' + corners.map(([k, v]) => `  ${k}: ${px(v)}`).join('\n') + '\n' : ''}---\n\n# ${B.name}\n\n${ORDER.map((h) => [h, [sect(h.replace(/[&']/g, (x) => x)), auto[h]].filter(Boolean).join('\n\n')]).filter((x) => x[1]).map(([h, x]) => `## ${h}\n\n${x}`).join('\n\n')}\n`;
 put('downloads/DESIGN.md', md);
 
 const url = (B.url || '').replace(/\/?$/, '/'), link = (p) => (B.url ? url : '') + p;
@@ -123,6 +126,7 @@ put('llms.txt', `# ${B.name} brand portal\n\n> ${B.description || 'The brand: ru
 
 const kit = []; for (const v of B.logos) for (const f of v.files) for (const p of [f.src, ...list(f.also)]) if (has(p)) kit.push({ name: 'logos/' + basename(p), data: readFileSync(at(p)) });
 for (const p of B.patterns) if (p.src && has(p.src)) kit.push({ name: 'patterns/' + basename(p.src), data: readFileSync(at(p.src)) }); if (B.icons) for (const i of B.icons.list) kit.push({ name: `icons/${i.id}.svg`, data: i.svg });
+for (const p of list(B.extras)) if (has(p)) kit.push({ name: 'more/' + basename(p), data: readFileSync(at(p)) }); else tell.push(`"extras" names site/${p}, which is not there`);
 for (const f of ['colors.ase', 'tokens.tokens.json', 'brand.css', 'DESIGN.md']) kit.push({ name: f, data: readFileSync(at('downloads/' + f)) });
 put(`downloads/${B.id}-brand-kit.zip`, zip(kit));
 

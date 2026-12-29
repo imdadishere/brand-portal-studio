@@ -238,7 +238,7 @@ li.is-open > .nav__parts { grid-template-rows: 1fr; visibility: visible; }
 .seg button[aria-pressed=true] { background: var(--surface); color: var(--ink); font-weight: var(--strong, 500); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent); }
 .seg button:disabled { opacity: .45; cursor: default; }
 @media (hover: hover) { .seg button:not(:disabled):hover { color: var(--ink); } }
-.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr)); gap: .5rem; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.25rem, 1fr)); gap: .4375rem; }      /* six fit into one row of the narrow panel */
 .swatch { height: 2.5rem; border-radius: var(--r-control); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent); }
 .swatch[aria-pressed=true] { outline: 2px solid var(--ink); outline-offset: 2px; }
 .swatch[aria-pressed=true]:focus-visible { outline: 3px solid var(--focus); }
@@ -246,7 +246,7 @@ li.is-open > .nav__parts { grid-template-rows: 1fr; visibility: visible; }
 .choices button { display: flex; align-items: center; gap: .625rem; min-height: 2.375rem; padding: .25rem .5rem; border-radius: var(--r-control); line-height: 1.25; }
 .choices button > span + span { margin-inline-start: auto; color: var(--quiet); font-variant-numeric: tabular-nums; }
 .choices button[aria-pressed=true] { background: var(--soft); font-weight: var(--strong, 500); }
-.tool__panel [data-ok], .tool__panel [data-large] { max-height: 12.5rem; overflow: auto; overscroll-behavior: contain; margin-inline: -.5rem; padding-inline: .5rem; }
+.tool__panel [data-ok], .tool__panel [data-large], .tool__panel .long { max-height: 12.5rem; overflow: auto; overscroll-behavior: contain; margin-inline: -.5rem; padding-inline: .5rem; }
 .choices i { flex: none; width: 1.25rem; height: 1.25rem; border-radius: calc(var(--r-control) / 2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent); }
 @media (hover: hover) { .choices button:hover { background: var(--soft); } }
 .range { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 2rem; margin: 0; background: none; cursor: grab; }

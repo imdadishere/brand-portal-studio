@@ -45,9 +45,6 @@ typography:
     fontWeight: 500
     lineHeight: 1.4
     letterSpacing: 0em
-rounded:
-  control: 6px
-  card: 6px
 ---
 
 # Ostrand
@@ -101,10 +98,6 @@ Archivo only. Signs and headlines are bold and expanded (width 125), in sentence
 | Title | Archivo | 600 | 28 px | 120% | -1% | Names a section. |
 | Text | Archivo | 400 | 17 px | 150% | 0% | Everything longer than a line. |
 | Timetable | Archivo | 500 | 20 px | 140% | 0% | Times. Always with equal-width numbers. |
-
-## Shapes
-
-Corners: controls 6px, cards 6px.
 
 ## Components
 

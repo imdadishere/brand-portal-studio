@@ -59,15 +59,20 @@ Leave out whole parts the brand doesn't have. Only `name`, `colors` and `theme` 
 | `pairs` | Text and background the brand really uses, best first. The build measures each one |
 | `theme` | The look of the portal itself. `page` is a calm ground: white, black, or a very light or very dark tint. The build refuses a color there. Color ids or HEX. `surface`, `quiet`, `line` and `focus` are worked out so that text stays readable, set them only to override. `accent` with `onAccent` is the button, so this pair needs 4.5 |
 | `line`, `tracking` | A factor (1.05) and em (-0.02), not percent |
-| `range` | Where the sliders of the type tester end. No range, no slider |
+| `range` | Where the sliders of the type tester end. No range, no slider. The guideline gives only a minimum ("115 % or more")? Take it as one end, find the other by eye, and say in `NOTES.md` that this end is yours |
+| `size` | Always px. Print sizes in points don't belong here, or somebody builds a website with 8 px text. Put them into a table on the page |
+| `roles.emphasis` | The style for words that stand out inside a headline, for brands that set two typefaces in one line. Then write `<h2>Brand <em>Logo</em></h2>` |
+| `corners` | A rule of the brand, such as `{ "card": 20, "button": 999, "from": "guide, page 9" }`. It goes into the tokens and the AI file. `theme.radius` is only the look of this page and stays here |
+| `extras` | More files for the ZIP, such as templates and profile pictures: `["downloads/templates/post.pdf"]` |
+| ids of colors | They become names in CSS. A few are taken by the page itself (`line`, `soft`, `accent` and others), the build says so |
 | `stretch`, `case` | Width of a variable font, `uppercase` when the brand sets headlines in capitals |
 | `roles` | Which style the portal uses for its own headlines, titles and text |
 | `logos[].clear` | Empty space around the logo, as a share of the logo's height |
 | `files[].grounds` | Colors this file may sit on. The picker offers nothing else and starts with the first one, so put a calm ground first |
 | `files[].also` | Other formats of the same file for the ZIP (PDF, EPS, PNG) |
-| SVG files | Need a `viewBox`, outlined text and no scripts. Icons should draw with `currentColor` |
+| SVG files | Need a `viewBox`, outlined text and no scripts. Style blocks from Illustrator are fine, the build keeps them apart. Icons should draw with `currentColor` |
 | Pattern files | One tile. Write its colors as `var(--a)`, `var(--b)`. `"repeat": false` for one large drawing that gets cropped |
-| `words` | The words of the interface, for portals in another language or another English: `"Color": "Colour"`, `"Save SVG": "SVG speichern"`. For the tools the English text is the key, the keys of the menu and Find are at the top of `js/portal.js`. Set `lang` (and `dir="rtl"`) in `index.html` too |
+| `words` | The words of the interface, for portals in another language or another English: `"Color": "Colour"`, `"Save SVG": "SVG speichern"`. For the tools the English text is the key, the keys of the menu and Find are at the top of `js/portal.js`. All words of the tools are listed at the end of this file. Set `lang` (and `dir="rtl"`) in `index.html` too |
 
 ## What the build writes
 
@@ -84,3 +89,20 @@ Leave out whole parts the brand doesn't have. Only `name`, `colors` and `theme` 
 
 `ai.md` uses only these headings, in this order: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion & Micro-interaction,
 Voice & Content Strategy, Components, Do's and Don'ts.
+
+## The words of the tools
+
+For `words`, when a portal speaks another language or the brand writes its buttons in another way. The key is the English text, exactly as here.
+
+| Tool | Words |
+|---|---|
+| `contrast` | `Background`, `Text people can read`, `Only for large type and shapes`, `on`, `Text this size has to be easy to read for everyone, on a good screen and on a bad one.`, `One of our set pairs.`, `One of our set pairs, for large type only.`, `Easy to read at any size.`, `Large type only: from 24 px, or 19 px bold.`, `Too faint for text.`, `None of our colors. Use this one without text.` |
+| `gallery` | `Previous`, `Next`, `Close` |
+| `icons` | `Size`, `Color`, `Copy SVG`, `Save SVG`, `Save PNG`, `Search`, `icons`, `Not saved` |
+| `layout` | `Format`, `Background`, `Show the grid`, `Show what gets covered`, `Copy the numbers`, `Copy as CSS` |
+| `logo` | `Version`, `Background`, `Show the clear space`, `Save SVG`, `Save PNG`, `Copy SVG`, `Color`, `Never smaller than`, `Not saved` |
+| `motion` | `Move`, `Five times slower`, `Play it again`, `Copy as CSS` |
+| `palette` | `Press a color to copy it.` |
+| `pattern` | `Pattern`, `Format`, `Save SVG`, `Save PNG`, `Copy SVG`, `Colors`, `Not saved` |
+| `rewrite` | `Next example` |
+| `type` | `Style`, `Copy as CSS`, `Copy as text`, `Size`, `Line height`, `Tracking` |

@@ -14,6 +14,7 @@ While you work, use `--sizes 390x844,1440x900` and `--only chapter-id`, it takes
 
 ## 2. Look at every sheet in `review/`
 
+The scripts miss big things, because they only measure. In a real test the picture of an opening was gone and the script said "0 problems". So open the pictures every time.
 Phone (390), laptop (1440), big monitor (2560). For each size:
 - **First screen:** whose page is it? Would you know with the logo covered?
 - **Overview:** one screen, nothing cut, no picture twice, names readable on phones.
@@ -30,7 +31,7 @@ Open `site/index.html` with a double click, not only through the server.
 
 ## 4. Ask the five hard questions
 
-1. Is there anything on this page the brand never said? Go through every sentence and number.
+1. Is there anything on this page the brand never said? Go through every sentence and number. And does the page itself follow what the brand says about writing, such as Title Case?
 2. What would the owner be embarrassed about if a customer saw it? (Internal notes, people, plans, a proposal shown as a rule.)
 3. Which chapter would nobody miss? Take it out.
 4. Where does it look like every other page? See "What never to repeat" in `design.md`.

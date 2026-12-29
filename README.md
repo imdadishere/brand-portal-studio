@@ -86,7 +86,7 @@ This skill is the difference. I made it from building a real portal, [the one fo
 1. It reads everything and tells you what it found, what doesn't fit together and what is missing.
 2. It asks up to five questions, each with a suggestion. "Yes to all" is a complete answer.
 3. You see the opening, the overview and one chapter first. You say if it feels like you.
-4. It builds the rest and checks it at seven screen sizes, in a real browser.
+4. It builds the rest and checks it at eight screen sizes, in a real browser.
 5. You get a folder. Double-click `site/index.html` and it runs. Nothing goes online until you say so.
 
 You don't need the right words for it. Say it the way you would tell a colleague:
@@ -118,7 +118,7 @@ skills/brand-portal-studio/
   SKILL.md        the way of working
   references/     principles, reading material and asking, design, chapters, tools, checking, handing over
   kit/            the foundation: a page that works from 320 px to a 2K monitor, and eleven tools
-  scripts/        start, build, check, look at seven sizes, pack into one file, read PDFs and fonts. No packages
+  scripts/        start, build, check, look at eight sizes, pack into one file, read PDFs and fonts. No packages
 examples/
   solstead/       the demo, a made-up brand you can dress as your own
   ostrand/        a made-up ferry company: what it gave, and the finished portal

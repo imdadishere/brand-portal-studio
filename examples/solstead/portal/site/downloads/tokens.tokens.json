@@ -158,20 +158,5 @@
       },
       "$description": "Everything longer than a line."
     }
-  },
-  "radius": {
-    "$type": "dimension",
-    "control": {
-      "$value": {
-        "value": 8,
-        "unit": "px"
-      }
-    },
-    "card": {
-      "$value": {
-        "value": 14,
-        "unit": "px"
-      }
-    }
   }
 }

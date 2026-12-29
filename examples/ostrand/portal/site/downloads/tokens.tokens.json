@@ -229,20 +229,5 @@
       },
       "$description": "Times. Always with equal-width numbers."
     }
-  },
-  "radius": {
-    "$type": "dimension",
-    "control": {
-      "$value": {
-        "value": 6,
-        "unit": "px"
-      }
-    },
-    "card": {
-      "$value": {
-        "value": 6,
-        "unit": "px"
-      }
-    }
   }
 }

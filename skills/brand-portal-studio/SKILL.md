@@ -115,10 +115,10 @@ They need Node and nothing else: no packages, no accounts, no downloads. Run the
 | `new.mjs <folder>` | Starts a portal. `--update <folder>` brings an older portal to the newest kit and leaves its own files alone |
 | `build.mjs <folder>` | `brand.json` in, everything else out. After every change of a value |
 | `check.mjs <folder>` | Dead links, leftovers, requests to other servers, private things, colors nobody set |
-| `look.mjs <folder>` | Opens it at seven sizes in the installed Chrome or Edge, takes pictures, measures cut text, small targets, contrast. `--sizes 390x844`, `--only color,type` while you work |
+| `look.mjs <folder>` | Opens it at eight sizes in the installed Chrome or Edge, takes pictures, measures cut text, small targets, contrast. `--sizes 390x844`, `--only color,type` while you work |
 | `serve.mjs <folder>` | Shows it at `http://localhost:5300` |
 | `bundle.mjs <folder>` | Packs the portal into one HTML file, for a chat, a mail or a quick look |
-| `pdf.mjs <file.pdf>` | Turns PDF pages into pictures you can read, with the installed browser. `--svg 5 --cut x,y,w,h` takes a logo, an icon or a pattern out as a real vector, `--pictures` saves the photos, `--shapes 5` lists what is drawn and in which color |
+| `pdf.mjs <file.pdf>` | Turns PDF pages into pictures you can look at, with the installed browser. `--text 1-9` gives the text with font, size and color. `--svg 5 --cut x,y,w,h` takes a logo, an icon or a pattern out as a real vector, `--pictures` saves the photos, `--shapes 5` lists what is drawn and in which color |
 | `font.mjs info <file>` | Name, weights and what the font file says about its license. `font.mjs woff2 in out` makes it small |
 
 **No Node?** Ask before installing anything. Without it, write `css/brand.css`, `js/brand.js` and the downloads by hand, in the form

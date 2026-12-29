@@ -39,3 +39,7 @@
 .times { width: 100%; border-collapse: collapse; font-size: 1.25rem; font-weight: 500; font-variant-numeric: tabular-nums; } .times :is(th, td) { padding: .75rem 0; border-bottom: 1px solid var(--line); text-align: start; } .times th { font-weight: 400; font-size: 1rem; color: var(--quiet); } .times td:last-child, .times th:last-child { text-align: end; }
 .line { display: inline-grid; place-items: center; width: 1.9em; height: 1.9em; margin-inline-end: .7em; border-radius: var(--r-control); color: var(--white); font-weight: 700; }
 .pairs figure svg { width: 64%; height: auto; }
+
+/* Small phones: the ferry sails higher, so nobody has to read words on it */
+@media (max-width: 899px) and (max-height: 720px) { .opening { background: linear-gradient(var(--foam) 72%, var(--green) 72%); } .opening > svg { height: 80%; } }
+@media (max-width: 350px) { .map text { font-size: 40px; } .map .n { font-size: 34px; } }

@@ -82,18 +82,21 @@
     }
     function out(key, text) { $$('[data-out="' + key + '"]', el).forEach(function (n) { n.textContent = text; }); }
     function go(key) { draw(state, out, key); show(); }
+    var on = { signal: el._off && el._off.signal };
     el.addEventListener('click', function (e) {
       var s = e.target.closest('button[data-set]'), t = e.target.closest('[data-toggle]'), a = e.target.closest('[data-do]');
       if (s) { state[s.dataset.set] = s.value; go(s.dataset.set); } else if (t) { state[t.dataset.toggle] = !state[t.dataset.toggle]; go(t.dataset.toggle); } else if (a && acts && acts[a.dataset.do]) acts[a.dataset.do](a, state);
-    });
-    el.addEventListener('input', function (e) { var n = e.target.closest('input[data-set], textarea[data-set], select[data-set]'); if (n) { state[n.dataset.set] = n.type === 'range' || n.type === 'number' ? +n.value : n.value; go(n.dataset.set); } });
+    }, on);
+    el.addEventListener('input', function (e) { var n = e.target.closest('input[data-set], textarea[data-set], select[data-set]'); if (n) { state[n.dataset.set] = n.type === 'range' || n.type === 'number' ? +n.value : n.value; go(n.dataset.set); } }, on);
     go(); return go;
   }
   function tool(name, mount) { tools[name] = mount; if (ready) start(name); }
-  function start(name) { $$('[data-tool="' + name + '"]').forEach(function (el) { if (el._on) return; el._on = 1; try { tools[name](el, U); } catch (err) { console.error('Tool "' + name + '" did not start:', err); } }); }
+  function start(name) { $$('[data-tool="' + name + '"]').forEach(function (el) { if (el._on) return; el._on = 1; if (el._html == null) el._html = el.innerHTML; el._off = new AbortController(); try { tools[name](el, U); } catch (err) { console.error('Tool "' + name + '" did not start:', err); } }); }
+  /* The facts changed while the page is open (a second brand, a theme, a live demo): change window.BRAND and the CSS values, then call this. Without names every tool starts again. */
+  function again(names) { Object.keys(tools).forEach(function (n) { if (names && names.indexOf(n) < 0) return; $$('[data-tool="' + n + '"]').forEach(function (el) { if (!el._on) return; el._off.abort(); el.innerHTML = el._html; el._on = 0; }); start(n); }); document.dispatchEvent(new Event('portal:again')); }
   var ready = false;
 
-  window.Portal = { brand: brand, words: W, t: t, colors: colors, color: color, rgb: rgb, hsl: hsl, ratio: ratio, inkOn: inkOn, copy: copy, copyFrom: copyFrom, say: say, save: save, png: png, box: box, sized: sized, picture: picture, saveCanvas: saveCanvas, esc: esc, icon: icon, tool: tool, run: run, ui: U, $: $, $$: $$ };
+  window.Portal = { brand: brand, words: W, t: t, colors: colors, color: color, rgb: rgb, hsl: hsl, ratio: ratio, inkOn: inkOn, copy: copy, copyFrom: copyFrom, say: say, save: save, png: png, box: box, sized: sized, picture: picture, saveCanvas: saveCanvas, esc: esc, icon: icon, tool: tool, run: run, again: again, ui: U, $: $, $$: $$ };
 
   /* ── Finding your way ── */
   function page() {
@@ -148,6 +151,7 @@
 
     /* Find: chapters, parts, colors, files, and anything with data-find="words". Enter goes there, a color is copied. */
     var box = add('<dialog class="find" aria-label="' + esc(W.find) + '"><label>' + icon('find') + '<input type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="find-list" aria-label="' + esc(W.find) + '" placeholder="' + esc(W.findHint) + '"></label><ul id="find-list" role="listbox"></ul></dialog>'), input = $('input', box), out = $('ul', box), index = null, hits = [], sel = 0;
+    document.addEventListener('portal:again', function () { index = null; });
     function build() {
       index = []; spots.forEach(function (c) { index.push({ n: name(c), k: c.dataset.find || '', go: c.id, top: 1 }); }); parts.forEach(function (p) { index.push({ n: name(p), in: name(p.closest('.chapter')), k: p.dataset.find || '', go: p.id }); });
       colors.forEach(function (c) { index.push({ n: c.name, in: c.hex, hex: c.hex, k: 'color colour hex ' + hue(c.hex) + ' ' + (c.role || '') }); });

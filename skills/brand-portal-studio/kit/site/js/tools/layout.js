@@ -1,5 +1,5 @@
 /* Tool: the grid and the safe areas for a format. Shows where the logo, the headline and nothing at all should go.
-   Reads brand.layout.formats: [{ "name": "Story", "w": 1080, "h": 1920, "margin": 60, "gap": 20, "cols": 6, "rows": 0, "safe": { "top": 250, "bottom": 340 }, "logo": "bottom-start" }]
+   Reads brand.layout.formats: [{ "name": "Story", "w": 1080, "h": 1920, "margin": 60, "gap": 20, "cols": 6, "rows": 0, "safe": { "top": 250, "bottom": 340 }, "logo": "bottom-start" }]     logo: top, middle or bottom, then start, center or end
    Use: <div data-tool="layout" data-say="A headline"></div> */
 Portal.tool('layout', function (el, U) {
   var P = Portal, F = (P.brand.layout || {}).formats || []; if (!F.length) return; F.forEach(function (f, i) { f.id = String(i); });
@@ -16,7 +16,7 @@ Portal.tool('layout', function (el, U) {
     art.style.cssText = 'position:relative;overflow:hidden;width:' + px(f.w) + ';height:' + px(f.h) + ';background:' + g + ';color:' + ink + ';box-shadow:0 0 0 1px var(--line);transition:width .3s var(--ease),height .3s var(--ease)';
     art.innerHTML = '<div style="opacity:' + (s.grid ? 1 : 0) + ';transition:opacity .2s">' + cells + '</div><div style="opacity:' + (s.safe && hasSafe ? 1 : 0) + ';transition:opacity .2s">' + (sf.top ? bar('inset:0 0 auto;height:' + px(sf.top)) : '') + (sf.bottom ? bar('inset:auto 0 0;height:' + px(sf.bottom)) : '') + (sf.left ? bar('inset:0 auto 0 0;width:' + px(sf.left)) : '') + (sf.right ? bar('inset:0 0 0 auto;width:' + px(sf.right)) : '') + '</div>' +
       '<p style="position:absolute;left:' + px(f.margin) + ';right:' + px(f.margin) + ';' + (up ? 'bottom:' + px(mb) : 'top:' + px(mt)) + ';font:var(--head-font);font-stretch:var(--head-stretch);font-size:' + px((f.type || Math.min(f.w * .105, f.h * .2))) + ';line-height:1;letter-spacing:var(--head-track);text-wrap:balance">' + P.esc(el.dataset.say || P.brand.name) + '</p>' +
-      (logo ? '<div style="position:absolute;' + (up ? 'top:' + px(mt) : 'bottom:' + px(mb)) + ';' + (pos[1] === 'end' ? 'right:' : 'left:') + px(f.margin) + ';width:' + px(lh * lb.w / lb.h) + '">' + P.sized(logo.svg, '100%', '100%') + '</div>' : '');
+      (logo ? '<div style="position:absolute;' + (pos[0] === 'middle' ? 'top:50%' : up ? 'top:' + px(mt) : 'bottom:' + px(mb)) + ';' + (pos[1] === 'center' ? 'left:50%' : (pos[1] === 'end' ? 'right:' : 'left:') + px(f.margin)) + ';translate:' + (pos[1] === 'center' ? '-50%' : '0') + ' ' + (pos[0] === 'middle' ? '-50%' : '0') + ';width:' + px(lh * lb.w / lb.h) + '">' + P.sized(logo.svg, '100%', '100%') + '</div>' : '');
     spec.innerHTML = '<dl style="display:grid;gap:.5rem">' + list(f).map(function (r) { return '<div style="display:flex;justify-content:space-between;gap:1rem"><dt style="color:var(--quiet)">' + r[0] + '</dt><dd style="text-align:end;font-variant-numeric:tabular-nums">' + r[1] + '</dd></div>'; }).join('') + '</dl>';
   }, {
     copy: function (b) { var f = cur(); P.copyFrom(b, f.name + ', ' + f.w + ' × ' + f.h + ' px\n' + list(f).map(function (r) { return r[0] + ': ' + r[1]; }).join('\n')); },

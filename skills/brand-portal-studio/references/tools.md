@@ -12,8 +12,8 @@ and it appears in the menu and in Find. `data-find="words people type"` helps Fi
 | `logo` | `logos` | `<div data-tool="logo">`. Version, allowed backgrounds, clear space, SVG, PNG |
 | `palette` | `colors` | `<div class="wide" data-tool="palette" data-group="Core">`. `data-look="list"` for long rows of shades. Press to copy as HEX, RGB, HSL, CMYK, Pantone, CSS |
 | `contrast` | `colors`, `pairs` | `data-start="color-id"`, `data-say="A sentence of theirs"` |
-| `type` | `type.styles` | `data-say="A line of theirs"`. Sliders appear where a style has a `range` |
-| `layout` | `layout.formats` | `data-say="A headline"`. Grid, logo place, and what an app covers |
+| `type` | `type.styles` | `data-say="A line of theirs"`, `data-start="style-id"`. Sliders appear where a style has a `range` |
+| `layout` | `layout.formats` | `data-say="A headline"`. Grid, logo place (corners, middle), and what an app covers |
 | `icons` | `icons` | Search, sizes, allowed colors, copy and save |
 | `pattern` | `patterns` | Color pairs, size, format, SVG, PNG |
 | `motion` | `motion.moves` | Plays their curves and times on their logo |
@@ -91,6 +91,7 @@ Own listeners on `el` get `{ signal: el._off.signal }`, so they end when a tool 
 - Every choice leads to a correct result. If two choices don't go together, the second one is not offered.
 - It starts finished: a good example is on the stage before anyone touches it, with their real words.
 - Limit text to what fits (14 letters on a sign), and let the type get smaller before it breaks.
+- The whole tool fits on a small laptop: about 620 px, so the panel holds four or five rows. More than that gets shorter rows or a list that scrolls (`<div class="long">`), or fewer choices.
 - Few controls. Whatever the guideline decides is not a control. No "shuffle" unless the brand is playful by rule.
 - Say what the buttons give: "Save PNG", not "Export". A word people may not know gets explained once next to the tool: "Copy as CSS gives a developer the exact numbers."
 - Everything works with a finger and with the keyboard. Buttons are real buttons, sliders are real sliders.

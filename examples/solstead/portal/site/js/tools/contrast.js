@@ -15,8 +15,8 @@ Portal.tool('contrast', function (el, U) {
     all.sort(function (a, b) { return (a.first < 0 ? 99 : a.first) - (b.first < 0 ? 99 : b.first) || b.r - a.r; }); all.forEach(function (c) { c.note = down(c.r); });
     var ok = all.filter(function (c) { return c.r >= 4.5; }), large = all.filter(function (c) { return c.r < 4.5 && c.r >= 3; }), pick = all.find(function (c) { return c.id === s.text; }) || ok[0] || all[0], ink = P.inkOn(g.hex); s.text = pick.id;
     stage.style.backgroundColor = g.hex; big.style.color = line.style.color = pick.hex; num.style.color = why.style.color = ink; out('ground', g.name);
-    big.textContent = pick.name + ' on ' + g.name; line.textContent = el.dataset.say || P.t('Text this size has to be easy to read for everyone, on a good screen and on a bad one.'); num.textContent = down(pick.r);
-    why.textContent = pick.first >= 0 ? (pick.r >= 4.5 ? P.t('One of our set pairs.') : P.t('One of our set pairs, for large type only.')) : pick.r >= 4.5 ? P.t('Easy to read at any size.') : pick.r >= 3 ? 'Large type only: from 24 px, or 19 px bold.' : P.t('Too faint for text.');
+    big.textContent = pick.name + ' ' + P.t('on') + ' ' + g.name; line.textContent = el.dataset.say || P.t('Text this size has to be easy to read for everyone, on a good screen and on a bad one.'); num.textContent = down(pick.r);
+    why.textContent = pick.first >= 0 ? (pick.r >= 4.5 ? P.t('One of our set pairs.') : P.t('One of our set pairs, for large type only.')) : pick.r >= 4.5 ? P.t('Easy to read at any size.') : pick.r >= 3 ? P.t('Large type only: from 24 px, or 19 px bold.') : P.t('Too faint for text.');
     P.$('[data-ok]', el).innerHTML = ok.length ? U.choices('text', ok) : '<p class="note">' + P.t('None of our colors. Use this one without text.') + '</p>'; P.$('[data-norow]', el).hidden = !large.length; P.$('[data-large]', el).innerHTML = U.choices('text', large);
   });
 });

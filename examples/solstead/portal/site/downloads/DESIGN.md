@@ -28,9 +28,6 @@ typography:
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0em
-rounded:
-  control: 8px
-  card: 14px
 ---
 
 # Solstead
@@ -72,8 +69,6 @@ Headlines are large, bold and short. Everything longer than a line stays in the 
 ## Shapes
 
 One corner for everything: buttons, cards, icons and the pattern follow the same choice.
-
-Corners: controls 8px, cards 14px.
 
 ## Voice & Content Strategy
 
