@@ -17,6 +17,8 @@ if (!B.name) stop('"name" is missing'); B.id ||= slug(B.name || 'brand');
 
 /* ── Colors ── */
 const C = []; for (const g of B.colors ||= []) for (const c of g.colors) { c.id ||= slug(c.name); if (!/^#([\da-f]{3}|[\da-f]{6})$/i.test(c.hex || '')) { stop(`color "${c.name}": hex "${c.hex}" is not a HEX value`); c.hex = '#000000'; } c.hex = c.hex.length === 4 ? c.hex.replace(/[\da-f]/gi, '$&$&').toUpperCase() : c.hex.toUpperCase(); if (C.some((x) => x.id === c.id)) stop(`two colors share the id "${c.id}"`); C.push(c); }
+const TAKEN = ['page', 'surface', 'quiet', 'line', 'accent', 'on-accent', 'focus', 'soft', 'softer', 'field', 'shadow', 'nav', 'dock', 'ease', 'cw', 'u', 'm', 'strong', 'top', 'sign', 'fill'];          // names the portal's own styles use
+for (const c of C) if (TAKEN.includes(c.id)) stop(`color "${c.name}": the id "${c.id}" is a name the portal uses itself. Keep the name and set another id, like "${c.id}-color"`);
 if (!C.length) stop('"colors" is empty');
 const col = (v, where) => { if (/^#/.test(v || '')) return v.toUpperCase(); const c = C.find((x) => x.id === v); if (!c) stop(`${where} points to "${v}", which is not a color id`); return c ? c.hex : '#000000'; };
 for (const p of B.pairs ||= []) { p.ratio = +ratio(col(p.text, 'pairs'), col(p.on, 'pairs')).toFixed(2); if (p.ratio < 3) tell.push(`Pair "${p.text}" on "${p.on}" has a contrast of ${p.ratio}. Below 3 nobody should set text in it. Ask the owner.`); else if (p.ratio < 4.5) tell.push(`Pair "${p.text}" on "${p.on}": ${p.ratio}. Large type only, and the portal says so.`); }

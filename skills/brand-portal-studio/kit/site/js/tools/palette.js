@@ -16,5 +16,5 @@ Portal.tool('palette', function (el, U) {
     return (groups.length > 1 && look === 'list' ? '<p class="note" style="margin:1.5rem 0 .75rem">' + P.esc(g.name) + '</p>' : '') + '<div class="pal pal--' + look + (n < 7 && look === 'list' ? ' pal--few' : '') + '" style="--n:' + n + '">' + g.colors.map(function (c, i) {
       return '<button type="button" data-c="' + c.id + '" style="--s:' + Math.min(100, w[i] / sum * 96 * rows).toFixed(1) + ';background:' + c.hex + ';color:' + P.inkOn(c.hex) + '"><b>' + P.esc(c.name) + (c.role && look !== 'list' ? '<small>' + P.esc(c.role) + '</small>' : '') + '</b><span data-label></span></button>'; }).join('') + '</div>'; }).join('');
   P.run(el, s, function () { P.$$('[data-c]', el).forEach(function (b) { var c = P.color(b.dataset.c), v = F[s.kind](c); clearTimeout(b._t); b._t = 0; b.lastElementChild.textContent = v || 'No ' + s.kind + ' value set'; b.setAttribute('aria-label', c.name + ', ' + (v ? P.words.copy + ' ' + v : 'no ' + s.kind + ' value')); b.disabled = !v; }); });
-  el.addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (b) P.copyFrom(b, F[s.kind](P.color(b.dataset.c))); });
+  el.addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (b) P.copyFrom(b, F[s.kind](P.color(b.dataset.c))); }, { signal: el._off.signal });
 });

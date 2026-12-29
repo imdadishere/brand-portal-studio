@@ -1,0 +1,33 @@
+/* Solstead: colors and type. Written by build.mjs from brand.json on 2026-12-29. Change values there, not here. */
+@font-face { font-family: "Inter Display"; src: url("../fonts/plain.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Archivo Wide"; src: url("../fonts/wide.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url("../fonts/book.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("../fonts/round.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/body.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../fonts/strong.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter Display stand-in"; src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans"); size-adjust: 105.9%; ascent-override: 91.5%; descent-override: 22.8%; line-gap-override: 0.0%; }
+@font-face { font-family: "Archivo Wide stand-in"; src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans"); size-adjust: 138.9%; ascent-override: 63.2%; descent-override: 15.1%; line-gap-override: 0.0%; }
+@font-face { font-family: "Fraunces stand-in"; src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans"); size-adjust: 108.2%; ascent-override: 90.4%; descent-override: 23.6%; line-gap-override: 0.0%; }
+@font-face { font-family: "Nunito stand-in"; src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans"); size-adjust: 108.4%; ascent-override: 93.2%; descent-override: 32.6%; line-gap-override: 0.0%; }
+@font-face { font-family: "Inter stand-in"; src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans"); size-adjust: 107.2%; ascent-override: 90.3%; descent-override: 22.5%; line-gap-override: 0.0%; }
+
+:root {
+  --main: #D4351C; /* Leads */
+  --dark: #241310; /* Text */
+  --white: #FFFFFF; /* Backgrounds */
+  --pale: #F8EEEB; /* Panels */
+  --spark: #A9CDEE; /* One small thing */
+
+  /* The portal's own look, made of the colors above */
+  --page: #FFFFFF; --surface: #FFFFFF; --ink: #241310; --quiet: #736866; --line: #DEDCDB;
+  --accent: #D4351C; --on-accent: #FFFFFF; --focus: #D4351C;
+  --r-control: 8px; --r-card: 14px;
+  --font-text: "Inter", "Inter stand-in", Arial, sans-serif; --text-weight: 400; --text-track: 0em; --strong: 600;
+  --font-head: "Inter Display", "Inter Display stand-in", Arial, sans-serif; --head-font: 700 1em/1 "Inter Display", "Inter Display stand-in", Arial, sans-serif; --head-line: 1; --head-track: -0.032em; --head-stretch: normal; --head-case: none;
+  --sub-font: 700 1em/1.15 "Inter Display", "Inter Display stand-in", Arial, sans-serif; --sub-track: -0.025em;
+}
+
+/* Text styles */
+.t-headline { font: 700 88px/1 "Inter Display", "Inter Display stand-in", Arial, sans-serif; letter-spacing: -0.032em; } /* One per page. It may be large. */
+.t-title { font: 700 28px/1.15 "Inter Display", "Inter Display stand-in", Arial, sans-serif; letter-spacing: -0.025em; } /* Names a part. */
+.t-text { font: 400 16px/1.5 "Inter", "Inter stand-in", Arial, sans-serif; letter-spacing: 0em; } /* Everything longer than a line. */

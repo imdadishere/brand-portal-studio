@@ -23,12 +23,13 @@ Read in December 2026. Sites change, so look before you quote one. Take the thin
 **What nearly none has, and people miss:** a name or role to ask, a date, tools that keep people inside the rules, a way to link to one rule.
 **What only big brands need:** several brands behind one door, languages, badge programs, forms to ask for permission.
 
-## The three examples of this skill
+## The two examples of this skill
 
-A made-up brand, built with this kit. It is in the repository under `examples/`, with what the client "sent" (`given/`) and what came out (`portal/`).
+Made-up brands, built with this kit. They are in the repository under `examples/`.
 
 | Example | What came in | What it shows |
 |---|---|---|
-| **Ostrand**, island ferries | A 15-page PDF with two yellows, an unreadable button rule, a wrong number and an internal page, plus logos, icons, pictures | Size M. No voice, no motion, no photos. A sign maker of its own |
+| **Ostrand**, island ferries | A 15-page PDF with two yellows, an unreadable button rule, a wrong number and an internal page, plus logos, icons, pictures (`given/`) | Size M, a finished portal. No voice, no motion, no photos. A sign maker of its own |
+| **Solstead**, the demo | Nothing | How far one frame reaches: name, logo, color, type and corners change live, the menu and the calm page stay |
 
-Don't copy its opening, tiles or tool for another brand. They only work because they belong to this one.
+Don't copy their openings, tiles or tools for another brand. They only work because they belong to this one.

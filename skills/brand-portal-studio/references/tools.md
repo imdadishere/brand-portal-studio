@@ -77,7 +77,9 @@ Portal.tool('card', function (el, U) {
 
 **Helpers:** `P.color(id)`, `P.colors`, `P.ratio(a, b)`, `P.inkOn(hex)` (a readable brand color for text), `P.brand` (all facts), `P.save(name, svg)`,
 `P.png(svg, width).then(...)`, `P.saveCanvas(canvas, name)`, `P.picture(svg, ink).then(...)` (an SVG to draw on a canvas), `P.copyFrom(button, text)`, `P.say(button, text)`,
-`P.box(svg)`, `P.sized(svg, w, h)`, `P.icon(name)`, `P.esc(text)`.
+`P.box(svg)`, `P.sized(svg, w, h)`, `P.icon(name)`, `P.esc(text)`, `P.again(['logo', 'palette'])` (starts those tools again after a script changed
+`P.brand` and the CSS values, for a second theme or a sub-brand. Without names, all of them).
+Own listeners on `el` get `{ signal: el._off.signal }`, so they end when a tool starts again.
 
 **SVG or canvas?**
 - Only shapes: SVG. It stays sharp, and people can save both SVG and PNG.

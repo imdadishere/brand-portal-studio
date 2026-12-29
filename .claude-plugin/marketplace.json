@@ -12,7 +12,7 @@
       "name": "brand-portal-studio",
       "source": "./",
       "description": "Turns a brand guideline (PDF, Figma, loose files, a strategy document or only a logo) into a brand portal: rules to read, tools to use, files to take, in the brand’s own look.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "design",
       "license": "MIT"
     }

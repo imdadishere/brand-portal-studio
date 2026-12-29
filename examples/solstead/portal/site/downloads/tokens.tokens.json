@@ -1,0 +1,177 @@
+{
+  "$description": "Solstead brand tokens, 2026-12-29. Format: Design Tokens Community Group, 2025.10",
+  "color": {
+    "$type": "color",
+    "core": {
+      "main": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8314,
+            0.2078,
+            0.1098
+          ],
+          "alpha": 1,
+          "hex": "#d4351c"
+        },
+        "$description": "Leads"
+      },
+      "dark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1412,
+            0.0745,
+            0.0627
+          ],
+          "alpha": 1,
+          "hex": "#241310"
+        },
+        "$description": "Text"
+      },
+      "white": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "alpha": 1,
+          "hex": "#ffffff"
+        },
+        "$description": "Backgrounds"
+      },
+      "pale": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9725,
+            0.9333,
+            0.9216
+          ],
+          "alpha": 1,
+          "hex": "#f8eeeb"
+        },
+        "$description": "Panels"
+      },
+      "spark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6627,
+            0.8039,
+            0.9333
+          ],
+          "alpha": 1,
+          "hex": "#a9cdee"
+        },
+        "$description": "One small thing"
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "plain": {
+      "$value": [
+        "Inter Display",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "wide": {
+      "$value": [
+        "Archivo Wide",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "book": {
+      "$value": [
+        "Fraunces",
+        "Georgia",
+        "serif"
+      ]
+    },
+    "round": {
+      "$value": [
+        "Nunito",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "text": {
+      "$value": [
+        "Inter",
+        "Arial",
+        "sans-serif"
+      ]
+    }
+  },
+  "type": {
+    "$type": "typography",
+    "headline": {
+      "$value": {
+        "fontFamily": "{font.plain}",
+        "fontSize": {
+          "value": 88,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": -2.816,
+          "unit": "px"
+        },
+        "lineHeight": 1
+      },
+      "$description": "One per page. It may be large."
+    },
+    "title": {
+      "$value": {
+        "fontFamily": "{font.plain}",
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "fontWeight": 700,
+        "letterSpacing": {
+          "value": -0.7,
+          "unit": "px"
+        },
+        "lineHeight": 1.15
+      },
+      "$description": "Names a part."
+    },
+    "text": {
+      "$value": {
+        "fontFamily": "{font.text}",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": 400,
+        "letterSpacing": {
+          "value": 0,
+          "unit": "px"
+        },
+        "lineHeight": 1.5
+      },
+      "$description": "Everything longer than a line."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "card": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      }
+    }
+  }
+}

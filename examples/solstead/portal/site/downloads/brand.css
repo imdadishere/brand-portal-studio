@@ -1,0 +1,12 @@
+/* Solstead: colors and type as CSS. Version 1.0, 2026-12-29 */
+:root {
+  --main: #D4351C; /* Leads */
+  --dark: #241310; /* Text */
+  --white: #FFFFFF; /* Backgrounds */
+  --pale: #F8EEEB; /* Panels */
+  --spark: #A9CDEE; /* One small thing */
+}
+
+.t-headline { font: 700 88px/1 "Inter Display", Arial, sans-serif; letter-spacing: -0.032em; } /* One per page. It may be large. */
+.t-title { font: 700 28px/1.15 "Inter Display", Arial, sans-serif; letter-spacing: -0.025em; } /* Names a part. */
+.t-text { font: 400 16px/1.5 "Inter", Arial, sans-serif; letter-spacing: 0em; } /* Everything longer than a line. */
