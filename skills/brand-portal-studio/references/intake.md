@@ -43,6 +43,15 @@ normal. Say thank you, sort it, and tell them what you make of it.
 **Only a logo, or only a name**
 - Make a size S portal with what is certain. Offer, don't invent: "I can suggest a small palette and a typeface. I'd mark them as a
   proposal until you say yes." A proposal nobody confirmed is not published.
+- Colors come from the logo first. Suggest the rest around it: one dark for text, one light ground, at most one accent. Show them on the page, not as a list of codes.
+
+**Nothing, they are only exploring**
+- Offer the demo (its link is in `SKILL.md`), or build a small portal from three answers: a name, one color, one word for the feeling.
+- Set the name in a typeface as a stand-in for the logo and write "Stand-in" next to it. You show them what a portal would do for them, you are not designing their identity.
+- `todo` in `brand.json` lists what has to become real before anyone else sees it.
+
+**A text copied from the demo**
+- It begins with "Install the skill from" and lists a color, corners and a typeface. Those are first wishes, not a guideline. Ask for the real logo file, and whether a guideline exists.
 
 ## When sources disagree
 
